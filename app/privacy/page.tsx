@@ -41,8 +41,8 @@ const sections: LegalSection[] = [
             ],
             [
               "Identity verification",
-              "Your BVN and name as on your BVN; a selfie, if we ask for one",
-              "You, checked by Dojah",
+              "Your BVN, and the details registered on it that NIBSS returns once you confirm a code sent to your phone or email (see “Your BVN” below)",
+              "You, and NIBSS through Mono’s BVN Lookup",
             ],
             [
               "Bank data",
@@ -56,8 +56,13 @@ const sections: LegalSection[] = [
             ],
             ["Coach conversations", "What you ask the AI Coach and its answers", "You"],
             [
+              "Documents you upload",
+              "A bank statement, screenshot or receipt you upload in the AI Coach, and the transactions read from it if you keep them for the Coach (see “Documents you upload” below)",
+              "You",
+            ],
+            [
               "Device and security data",
-              "Device type, app version, IP address, sign-in sessions, push notification token, error reports",
+              "Device type, app version, IP address, sign-in sessions, push notification token",
               "Your device",
             ],
           ]}
@@ -90,6 +95,7 @@ const sections: LegalSection[] = [
               "Legitimate interest in preventing fraud, and legal obligation",
             ],
             ["Answer your questions in the AI Coach", "Contract"],
+            ["Read a document you upload and show you an analysis of it", "Contract"],
             ["Send sign-in codes, security alerts and service emails", "Contract"],
             ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
             ["Send tips or product news", "Consent, which you can turn off at any time"],
@@ -104,14 +110,18 @@ const sections: LegalSection[] = [
   },
   {
     id: "bvn",
-    title: "Your BVN and selfie",
+    title: "Your BVN",
     body: (
       <p>
-        Dojah checks that your BVN matches your name and, if we ask for a selfie, that
-        your face matches the BVN photo. We keep only the last 4 digits of your BVN, a
-        one-way fingerprint that stops the same BVN being used on two Pocketwize accounts,
-        your verified name and the date. We never store your full BVN, and we do not keep
-        the selfie.
+        To verify your BVN we use Mono&rsquo;s BVN Lookup, which runs on NIBSS&rsquo;s
+        iGree consent service. You enter your BVN, NIBSS sends a code to a phone number or
+        email registered on it, and when you enter the code NIBSS returns the details held
+        for that BVN, which can include your name, date of birth, phone numbers, email,
+        address, NIN and photo. We use them only to confirm the BVN is yours. We keep only
+        your first and last name as on the BVN, its last 4 digits, a one-way fingerprint
+        that stops the same BVN being used on two Pocketwize accounts, and the date. Every
+        other detail is discarded straight away and never stored or logged. We never store
+        your full BVN.
       </p>
     ),
   },
@@ -128,6 +138,49 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "uploads",
+    title: "Documents you upload",
+    body: (
+      <>
+        <p>
+          In the AI Coach you can upload a bank statement (PDF, CSV or Excel), a photo or
+          screenshot of one, or a photo of a receipt, to see an analysis of it: money in and
+          out, spending by category and the biggest payments. You can then choose to keep
+          its transactions for the Coach, so it can answer questions about months your
+          linked banks do not cover. Upload only documents that are yours.
+        </p>
+        <ul>
+          <li>
+            <strong>The file is never stored.</strong> It is read in memory and discarded once
+            the analysis is shown.
+          </li>
+          <li>
+            <strong>Transactions you keep</strong> are stored with your account and used only
+            by the AI Coach to answer your questions. They do not appear on your Home or
+            Insights screens or affect your budgets or health score. If you do not keep them,
+            nothing from the upload is stored. You can delete kept transactions at any time in
+            Profile, under Data &amp; Privacy, and they are deleted with your account.
+          </li>
+          <li>
+            <strong>CSV, Excel and PDFs with text</strong> are read by our own software. No AI
+            provider sees them.
+          </li>
+          <li>
+            <strong>Photos, screenshots, scanned PDFs and receipts</strong> are sent to an AI
+            model provider (Google Gemini, through OpenRouter) so the text can be read. The
+            image is sent as it is, so it includes whatever the document shows, such as
+            names and account numbers. The provider reads it to return the text and, under
+            the settings we use, does not keep it or use it to train its models.
+          </li>
+          <li>
+            Our records of an upload hold only counts, such as how many transactions were
+            read and how much AI processing it used, never what the document said.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: "sharing",
     title: "Who we share it with",
     body: (
@@ -138,12 +191,21 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li><strong>Mono</strong> — bank account linking and data</li>
-          <li><strong>Dojah</strong> — identity verification</li>
-          <li><strong>Google (Gemini)</strong> — AI Coach answers; your name and contact details are not sent</li>
+          <li>
+            <strong>Mono</strong> — identity verification (BVN Lookup, through NIBSS iGree)
+          </li>
+          <li>
+            <strong>AI model providers</strong>{" "}(through OpenRouter, and Google Gemini) — AI
+            Coach answers and reading uploaded photos. For the Coach they receive your
+            questions and the figures needed to answer them: totals, categories, the names of
+            known merchants and subscriptions, your goals and your banks&rsquo; names. Full
+            transaction descriptions are not sent, account numbers, phone numbers and emails
+            are masked, and your profile details are not sent. For a photo or scanned
+            document you upload, they receive the image (see above)
+          </li>
           <li><strong>Brevo</strong> — email delivery</li>
           <li><strong>Cloudinary</strong> — profile photo storage</li>
           <li><strong>Expo</strong> — push notifications</li>
-          <li><strong>Sentry</strong> — error reports</li>
           <li>Our cloud hosting and database providers</li>
         </ul>
         <p>
@@ -174,6 +236,11 @@ const sections: LegalSection[] = [
           rows={[
             ["Bank data", "While the account is linked; deleted when you unlink it"],
             ["Coach conversations", "12 months"],
+            ["Uploaded files", "Not stored"],
+            [
+              "Transactions you keep from uploads",
+              "Until you delete them in Profile, or delete your account",
+            ],
             ["In-app notifications", "12 months"],
             ["Mono delivery records", "30 days"],
             ["Expired sign-in sessions", "30 days"],
@@ -195,7 +262,8 @@ const sections: LegalSection[] = [
       <p>
         Data is encrypted in transit; passwords and sign-in tokens are stored only as
         one-way hashes; sign-in tokens on your phone sit in its secure keychain; access is
-        limited to staff who need it, and access to personal data is logged. No system is
+        limited to staff who need it, and actions on your data, such as exports, deletions
+        and unlinking a bank, are logged. No system is
         perfectly secure: if a breach puts your rights at risk, we will tell the NDPC
         within 72 hours and tell you without delay. More on our{" "}
         <a href="/security">Security</a> page.

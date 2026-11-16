@@ -68,9 +68,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Before you link a bank account, we verify your identity with your BVN, and may
-          ask for a selfie. <strong>You may link only accounts held in your own name under
-          your own BVN.</strong> We check each account you link, and we unlink and refuse
+          Before you link a bank account, we verify your identity with your BVN, by a code
+          sent to a phone number or email registered on it.{" "}
+          <strong>You may link only accounts held in your own name under your own
+          BVN.</strong> We check each account you link, and we unlink and refuse
           any account that is not yours, before any of its transactions are read. Linking,
           or trying to link, someone else&rsquo;s account breaches these terms and may be
           reported to the authorities.
@@ -129,7 +130,7 @@ const sections: LegalSection[] = [
     title: "Third-party services",
     body: (
       <p>
-        Pocketwize relies on Mono, Dojah and other providers. We are not responsible for
+        Pocketwize relies on Mono, NIBSS and other providers. We are not responsible for
         their services, outages or terms, though we choose them carefully.
       </p>
     ),

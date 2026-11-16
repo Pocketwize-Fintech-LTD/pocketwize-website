@@ -28,7 +28,8 @@ const sections: LegalSection[] = [
     title: "Only your own accounts",
     body: (
       <p>
-        Before you link a bank, we verify your identity with your BVN. Every account you
+        Before you link a bank, we verify your identity with your BVN: a code is sent to a
+        phone number or email registered on it, so only its holder can finish. Every account you
         link must be held under that same BVN and name. An account that is not yours is
         unlinked and refused before any of its transactions are read, and one BVN can
         belong to only one Pocketwize account.
@@ -49,7 +50,10 @@ const sections: LegalSection[] = [
         <li>One-time codes expire after 10 minutes.</li>
         <li>On your phone, sign-in tokens are kept in the device&rsquo;s secure keychain.</li>
         <li>We keep only the last 4 digits of your BVN, never the full number.</li>
-        <li>Access to personal data is limited to staff who need it, and is logged.</li>
+        <li>
+          Access to personal data is limited to staff who need it, and actions on your data
+          (exports, deletions, unlinking a bank) are logged.
+        </li>
         <li>Sign-in and code requests are rate-limited to stop guessing.</li>
       </ul>
     ),
