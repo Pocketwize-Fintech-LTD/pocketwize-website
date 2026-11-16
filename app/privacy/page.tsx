@@ -1,0 +1,269 @@
+import type { Metadata } from "next";
+import LegalPage, { LegalTable, type LegalSection } from "../components/LegalPage";
+import { COMPANY, EFFECTIVE_DATE } from "../legal";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | PocketWize",
+  description:
+    "How Pocketwize collects, uses and protects your personal and bank data under the Nigeria Data Protection Act 2023.",
+  alternates: { canonical: "/privacy" },
+};
+
+const mail = <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>;
+
+const sections: LegalSection[] = [
+  {
+    id: "who-we-are",
+    title: "Who we are",
+    body: (
+      <p>
+        {COMPANY.name} (RC {COMPANY.rc}), {COMPANY.address}{" "}(&ldquo;Pocketwize&rdquo;,
+        &ldquo;we&rdquo;, &ldquo;us&rdquo;) is the data controller for the Pocketwize app
+        and getpocketwize.com. We are registered with the Nigeria Data Protection
+        Commission (NDPC) as a data controller and processor of major importance,
+        registration ID {COMPANY.ndpc}. We have appointed a Data Protection Officer, as
+        recorded in our NDPC registration; you can reach them at {mail}.
+      </p>
+    ),
+  },
+  {
+    id: "what-we-collect",
+    title: "What we collect",
+    body: (
+      <>
+        <LegalTable
+          head={["Data", "What it is", "Where it comes from"]}
+          rows={[
+            [
+              "Account details",
+              "Name, email, phone number, password (stored only as a one-way hash), profile photo, app preferences",
+              "You",
+            ],
+            [
+              "Identity verification",
+              "Your BVN and name as on your BVN; a selfie, if we ask for one",
+              "You, checked by Dojah",
+            ],
+            [
+              "Bank data",
+              "Account names and numbers, balances, transactions and descriptions, the BVN's last 4 digits on each account",
+              "Your bank, through Mono, only for accounts you link",
+            ],
+            [
+              "Your organisation of it",
+              "Category labels, budgets, goals, subscription names you set",
+              "You",
+            ],
+            ["Coach conversations", "What you ask the AI Coach and its answers", "You"],
+            [
+              "Device and security data",
+              "Device type, app version, IP address, sign-in sessions, push notification token, error reports",
+              "Your device",
+            ],
+          ]}
+        />
+        <p>
+          We do not collect your bank login details. You enter them only in Mono&rsquo;s
+          secure screen, and they never reach us.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "how-we-use-it",
+    title: "How we use it, and our lawful basis",
+    body: (
+      <>
+        <LegalTable
+          head={["Purpose", "Lawful basis (NDPA s.25)"]}
+          rows={[
+            [
+              "Run your account and show your spending, budgets, subscriptions, savings and financial health score",
+              "Contract",
+            ],
+            [
+              "Link bank accounts you choose, and keep them up to date",
+              "Consent, which you can withdraw by unlinking",
+            ],
+            [
+              "Verify your identity and allow only accounts held under your own BVN, so no one can link another person's account",
+              "Legitimate interest in preventing fraud, and legal obligation",
+            ],
+            ["Answer your questions in the AI Coach", "Contract"],
+            ["Send sign-in codes, security alerts and service emails", "Contract"],
+            ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
+            ["Send tips or product news", "Consent, which you can turn off at any time"],
+          ]}
+        />
+        <p>
+          We do not use your data for credit decisions, do not sell it, and do not use it
+          for advertising by others.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "bvn",
+    title: "Your BVN and selfie",
+    body: (
+      <p>
+        Dojah checks that your BVN matches your name and, if we ask for a selfie, that
+        your face matches the BVN photo. We keep only the last 4 digits of your BVN, a
+        one-way fingerprint that stops the same BVN being used on two Pocketwize accounts,
+        your verified name and the date. We never store your full BVN, and we do not keep
+        the selfie.
+      </p>
+    ),
+  },
+  {
+    id: "automated-decisions",
+    title: "Automated decisions",
+    body: (
+      <p>
+        Categories, the financial health score and Coach answers are produced
+        automatically. They are guidance, not financial advice, and you can change any
+        category or label. Identity checks are automated too: if a check refuses an
+        account you believe is yours, contact us and a person will review it.
+      </p>
+    ),
+  },
+  {
+    id: "sharing",
+    title: "Who we share it with",
+    body: (
+      <>
+        <p>
+          Only with service providers that process data for us under written agreements,
+          and only what each one needs:
+        </p>
+        <ul>
+          <li><strong>Mono</strong> — bank account linking and data</li>
+          <li><strong>Dojah</strong> — identity verification</li>
+          <li><strong>Google (Gemini)</strong> — AI Coach answers; your name and contact details are not sent</li>
+          <li><strong>Brevo</strong> — email delivery</li>
+          <li><strong>Cloudinary</strong> — profile photo storage</li>
+          <li><strong>Expo</strong> — push notifications</li>
+          <li><strong>Sentry</strong> — error reports</li>
+          <li>Our cloud hosting and database providers</li>
+        </ul>
+        <p>
+          We also disclose data when Nigerian law, a court or a regulator requires it, or
+          to protect users from fraud.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "transfers",
+    title: "Transfers outside Nigeria",
+    body: (
+      <p>
+        Some providers process data outside Nigeria. We use them only where the
+        NDPA&rsquo;s conditions for transfer are met, such as adequate protection or
+        appropriate contractual safeguards.
+      </p>
+    ),
+  },
+  {
+    id: "retention",
+    title: "How long we keep it",
+    body: (
+      <>
+        <LegalTable
+          head={["Data", "Kept for"]}
+          rows={[
+            ["Bank data", "While the account is linked; deleted when you unlink it"],
+            ["Coach conversations", "12 months"],
+            ["In-app notifications", "12 months"],
+            ["Mono delivery records", "30 days"],
+            ["Expired sign-in sessions", "30 days"],
+            ["Security and audit log", "24 months"],
+            [
+              "Your account after you delete it",
+              "30 days, to deal with mistakes or disputes, then erased",
+            ],
+          ]}
+        />
+        <p>We keep some records longer only where Nigerian law requires it.</p>
+      </>
+    ),
+  },
+  {
+    id: "security",
+    title: "Security",
+    body: (
+      <p>
+        Data is encrypted in transit; passwords and sign-in tokens are stored only as
+        one-way hashes; sign-in tokens on your phone sit in its secure keychain; access is
+        limited to staff who need it, and access to personal data is logged. No system is
+        perfectly secure: if a breach puts your rights at risk, we will tell the NDPC
+        within 72 hours and tell you without delay. More on our{" "}
+        <a href="/security">Security</a> page.
+      </p>
+    ),
+  },
+  {
+    id: "rights",
+    title: "Your rights",
+    body: (
+      <p>
+        Under the NDPA you can access your data, correct it, delete it, receive a copy in
+        a portable format, object to or restrict its use, and withdraw consent at any
+        time. In the app, Settings lets you download your data, unlink banks and delete
+        your account. For anything else, write to {mail}; we reply within 30 days. You may
+        also complain to the NDPC at{" "}
+        <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer">
+          ndpc.gov.ng
+        </a>
+        .
+      </p>
+    ),
+  },
+  {
+    id: "children",
+    title: "Children",
+    body: (
+      <p>
+        Pocketwize is for people aged 18 and over. We do not knowingly collect data from
+        children; if we learn we have, we delete it.
+      </p>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes",
+    body: (
+      <p>
+        We will tell you in the app or by email before a material change takes effect,
+        and ask for your consent again where the law requires it.
+      </p>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    body: (
+      <p>
+        Data Protection Officer, {COMPANY.name}, {COMPANY.address}. Email: {mail}.
+      </p>
+    ),
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage
+      eyebrow="Legal"
+      title="Privacy Policy"
+      effective={EFFECTIVE_DATE}
+      intro={
+        <p>
+          Pocketwize reads the bank accounts you link, read-only, to show you where your
+          money goes. We never move your money, never sell your data, and keep only what
+          the service needs.
+        </p>
+      }
+      sections={sections}
+    />
+  );
+}

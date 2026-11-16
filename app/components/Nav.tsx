@@ -6,9 +6,9 @@ import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { label: "Product", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "Trust", href: "#trust" },
+  { label: "Product", href: "/#how-it-works" },
+  { label: "Features", href: "/#features" },
+  { label: "Trust", href: "/#trust" },
 ];
 
 export default function Nav() {

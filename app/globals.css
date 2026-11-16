@@ -426,3 +426,24 @@ textarea.ea-input {
     display: none;
   }
 }
+
+/* Legal pages (Privacy, Terms, Security): readable long-form text. */
+.legal h2 {
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-bottom: 14px;
+}
+.legal p,
+.legal li {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+}
+.legal p + p { margin-top: 12px; }
+.legal ul { margin: 12px 0; padding-left: 20px; list-style: disc; }
+.legal li + li { margin-top: 6px; }
+.legal a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.legal strong { color: var(--color-ink); font-weight: 600; }

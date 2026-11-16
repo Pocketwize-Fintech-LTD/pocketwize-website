@@ -26,10 +26,10 @@ const columns = [
   {
     title: "Product",
     links: [
-      { label: "Overview", href: "#how-it-works" },
-      { label: "Features", href: "#features" },
-      { label: "Trust", href: "#trust" },
-      { label: "Early access", href: "#cta" },
+      { label: "Overview", href: "/#how-it-works" },
+      { label: "Features", href: "/#features" },
+      { label: "Trust", href: "/#trust" },
+      { label: "Early access", href: "/#cta" },
     ],
   },
   {
@@ -43,10 +43,10 @@ const columns = [
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
-      { label: "Security", href: "#" },
-      { label: "Responsible disclosure", href: "#" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Security", href: "/security" },
+      { label: "Responsible disclosure", href: "/security#disclosure" },
     ],
   },
 ];
@@ -90,7 +90,7 @@ export default function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-line-soft pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[12.5px] text-soft">
             © {new Date().getFullYear()} Pocketwize Solutions LTD. All rights
-            reserved.
+            reserved. RC 9460345 · NDPC registered (NDPC/DCP/14691).
           </p>
           <div className="flex items-center gap-2 text-mute">
             {socials.map((social) => {
