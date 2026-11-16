@@ -57,7 +57,7 @@ const sections: LegalSection[] = [
             ["Coach conversations", "What you ask the AI Coach and its answers", "You"],
             [
               "Device and security data",
-              "Device type, app version, IP address, sign-in sessions, push notification token, error reports",
+              "Device type, app version, IP address, sign-in sessions, push notification token",
               "Your device",
             ],
           ]}
@@ -139,11 +139,15 @@ const sections: LegalSection[] = [
         <ul>
           <li><strong>Mono</strong> — bank account linking and data</li>
           <li><strong>Dojah</strong> — identity verification</li>
-          <li><strong>Google (Gemini)</strong> — AI Coach answers; your name and contact details are not sent</li>
+          <li>
+            <strong>AI model providers</strong> (through OpenRouter, and Google Gemini) — AI
+            Coach answers. They receive your spending figures, transaction descriptions and
+            your questions; account numbers, phone numbers and emails are masked first, and
+            your profile details are not sent
+          </li>
           <li><strong>Brevo</strong> — email delivery</li>
           <li><strong>Cloudinary</strong> — profile photo storage</li>
           <li><strong>Expo</strong> — push notifications</li>
-          <li><strong>Sentry</strong> — error reports</li>
           <li>Our cloud hosting and database providers</li>
         </ul>
         <p>
@@ -195,7 +199,8 @@ const sections: LegalSection[] = [
       <p>
         Data is encrypted in transit; passwords and sign-in tokens are stored only as
         one-way hashes; sign-in tokens on your phone sit in its secure keychain; access is
-        limited to staff who need it, and access to personal data is logged. No system is
+        limited to staff who need it, and actions on your data, such as exports, deletions
+        and unlinking a bank, are logged. No system is
         perfectly secure: if a breach puts your rights at risk, we will tell the NDPC
         within 72 hours and tell you without delay. More on our{" "}
         <a href="/security">Security</a> page.

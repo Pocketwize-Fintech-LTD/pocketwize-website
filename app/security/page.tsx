@@ -49,7 +49,10 @@ const sections: LegalSection[] = [
         <li>One-time codes expire after 10 minutes.</li>
         <li>On your phone, sign-in tokens are kept in the device&rsquo;s secure keychain.</li>
         <li>We keep only the last 4 digits of your BVN, never the full number.</li>
-        <li>Access to personal data is limited to staff who need it, and is logged.</li>
+        <li>
+          Access to personal data is limited to staff who need it, and actions on your data
+          (exports, deletions, unlinking a bank) are logged.
+        </li>
         <li>Sign-in and code requests are rate-limited to stop guessing.</li>
       </ul>
     ),
