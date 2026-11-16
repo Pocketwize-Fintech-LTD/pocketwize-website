@@ -2,7 +2,7 @@
 export const COMPANY = {
   name: "POCKETWIZE SOLUTIONS LTD",
   rc: "9460345",
-  address: "Kajola Phase 2, Road 2, Lakowe, Ibeju-Lekki, Lagos State, Nigeria",
+  address: "Lagos State, Nigeria",
   ndpc: "NDPC/DCP/14691",
   email: "hello@getpocketwize.com",
 } as const;
