@@ -28,7 +28,8 @@ const sections: LegalSection[] = [
     title: "Only your own accounts",
     body: (
       <p>
-        Before you link a bank, we verify your identity with your BVN. Every account you
+        Before you link a bank, we verify your identity with your BVN: a code is sent to a
+        phone number or email registered on it, so only its holder can finish. Every account you
         link must be held under that same BVN and name. An account that is not yours is
         unlinked and refused before any of its transactions are read, and one BVN can
         belong to only one Pocketwize account.
