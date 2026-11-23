@@ -98,6 +98,10 @@ const sections: LegalSection[] = [
             ["Read a document you upload and show you an analysis of it", "Contract"],
             ["Send sign-in codes, security alerts and service emails", "Contract"],
             ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
+            [
+              "Stop one person from opening several Pocketwize accounts, using a one-way fingerprint of the holders of banks you link and of the phone you link them from",
+              "Legitimate interest in preventing abuse of free plans and fraud",
+            ],
             ["Send tips or product news", "Consent, which you can turn off at any time"],
           ]}
         />
@@ -235,6 +239,10 @@ const sections: LegalSection[] = [
           head={["Data", "Kept for"]}
           rows={[
             ["Bank data", "While the account is linked; deleted when you unlink it"],
+            [
+              "One-way fingerprint of a linked bank's holder and of the phone used to link it",
+              "Until you delete your Pocketwize account, including after you unlink the bank",
+            ],
             ["Coach conversations", "12 months"],
             ["Uploaded files", "Not stored"],
             [
@@ -251,6 +259,13 @@ const sections: LegalSection[] = [
             ],
           ]}
         />
+        <p>
+          A fingerprint is a one-way code made, with a secret key, from the account
+          holder&apos;s name, the last 4 digits of their BVN, and the bank and last 4 digits
+          of the account number (for the phone, from an id the app creates). It cannot be
+          turned back into those details. We use it only to recognise the same person
+          opening another Pocketwize account, and delete it when you delete your account.
+        </p>
         <p>We keep some records longer only where Nigerian law requires it.</p>
       </>
     ),
