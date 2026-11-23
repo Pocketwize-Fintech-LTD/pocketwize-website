@@ -3,7 +3,7 @@ import LegalPage, { type LegalSection } from "../components/LegalPage";
 import { COMPANY, EFFECTIVE_DATE } from "../legal";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | PocketWize",
+  title: "Terms of Use | Pocketwize",
   description: "The terms for using the Pocketwize app and website.",
   alternates: { canonical: "/terms" },
 };

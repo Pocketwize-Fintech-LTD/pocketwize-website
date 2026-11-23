@@ -3,7 +3,7 @@ import LegalPage, { type LegalSection } from "../components/LegalPage";
 import { COMPANY } from "../legal";
 
 export const metadata: Metadata = {
-  title: "Security | PocketWize",
+  title: "Security | Pocketwize",
   description:
     "How Pocketwize protects your account and bank data, and how to report a security issue.",
   alternates: { canonical: "/security" },

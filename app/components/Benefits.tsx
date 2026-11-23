@@ -14,13 +14,13 @@ type Benefit = {
 const benefits: Benefit[] = [
   {
     title: "Get financial clarity, not financial stress.",
-    body: "PocketWize helps you understand your spending, stay on top of your goals, and make smarter money decisions so you can spend less time worrying and more time living.",
+    body: "Pocketwize helps you understand your spending, stay on top of your goals, and make smarter money decisions so you can spend less time worrying and more time living.",
     image: friendGroupImg,
     alt: "Friends enjoying time together without money worries",
   },
   {
     title: "Financial guidance that gets to know you.",
-    body: "The more you use PocketWize, the better it understands your habits, adapts to your goals, and delivers insights that are uniquely relevant to your financial life.",
+    body: "The more you use Pocketwize, the better it understands your habits, adapts to your goals, and delivers insights that are uniquely relevant to your financial life.",
     image: personalImg,
     alt: "Personalized financial guidance tailored to you",
   },
@@ -33,7 +33,7 @@ export default function Benefits() {
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-mute">
             <span className="h-px w-6 bg-line" />
-            Why PocketWize
+            Why Pocketwize
             <span className="h-px w-6 bg-line" />
           </div>
           <h2 className="pw-display mt-4 text-[34px] font-medium leading-[1.1] text-ink sm:text-[44px]">

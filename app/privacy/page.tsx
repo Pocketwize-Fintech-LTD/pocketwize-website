@@ -3,7 +3,7 @@ import LegalPage, { LegalTable, type LegalSection } from "../components/LegalPag
 import { COMPANY, EFFECTIVE_DATE } from "../legal";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | PocketWize",
+  title: "Privacy Policy | Pocketwize",
   description:
     "How Pocketwize collects, uses and protects your personal and bank data under the Nigeria Data Protection Act 2023.",
   alternates: { canonical: "/privacy" },

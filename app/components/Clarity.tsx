@@ -45,7 +45,7 @@ export default function Clarity() {
             </div>
             <h2 className="pw-display mt-4 text-[34px] font-medium leading-[1.1] text-ink sm:text-[46px]">
               Money can be confusing.{" "}
-              <span className="text-primary">PocketWize makes it clear.</span>
+              <span className="text-primary">Pocketwize makes it clear.</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-[1.65] text-mute">
               It helps you understand your spending, reduce financial stress,
