@@ -3,7 +3,7 @@ import LegalPage, { type LegalSection } from "../components/LegalPage";
 import { COMPANY, EFFECTIVE_DATE } from "../legal";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | PocketWize",
+  title: "Terms of Use | Pocketwize",
   description: "The terms for using the Pocketwize app and website.",
   alternates: { canonical: "/terms" },
 };
@@ -106,6 +106,14 @@ const sections: LegalSection[] = [
           <li>link or try to link an account that is not yours, or use someone else&rsquo;s identity</li>
           <li>break the law, or use Pocketwize for fraud or money laundering</li>
           <li>copy, scrape, reverse-engineer or resell the app or its data</li>
+          <li>
+            create more than one account, sign up with a temporary or throwaway email
+            address, or use someone else&rsquo;s email to get another account
+          </li>
+          <li>
+            guess passwords or codes, get around sign-in limits, or try to reach another
+            user&rsquo;s data
+          </li>
           <li>interfere with its security or overload it</li>
           <li>use the AI Coach to produce unlawful or harmful content</li>
         </ul>
@@ -121,7 +129,9 @@ const sections: LegalSection[] = [
         pay, are charged through the payment provider shown, and renew until you cancel.
         You can cancel at any time; access continues to the end of the period already
         paid, and payments are not refunded except where Nigerian consumer law (including
-        the FCCPA 2018) requires.
+        the FCCPA 2018) requires. If you subscribe through the Apple App Store or Google
+        Play, that store takes the payment and handles renewal, cancellation and refunds
+        under its own terms; manage it in your store account settings.
       </p>
     ),
   },
@@ -168,7 +178,11 @@ const sections: LegalSection[] = [
       <p>
         You can delete your account in Settings at any time. We may suspend or close an
         account that breaches these terms, especially the sections on linking accounts and
-        acceptable use, and will tell you why unless the law prevents it.
+        acceptable use, and will tell you why unless the law prevents it. When an account is
+        deleted we remove your personal and financial data, except the limited records the
+        law or security requires us to keep for a time, such as payment records, the record
+        that the account was deleted, and security logs. Our{" "}
+        <a href="/privacy">Privacy Policy</a> lists each one and how long it is kept.
       </p>
     ),
   },

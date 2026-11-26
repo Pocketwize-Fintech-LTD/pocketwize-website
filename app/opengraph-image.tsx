@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "PocketWize — your AI financial companion for everyday life.";
+  "Pocketwize — your AI financial companion for everyday life.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             color: "#1f4dbf",
           }}
         >
-          PocketWize
+          Pocketwize
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

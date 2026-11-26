@@ -45,11 +45,11 @@ async function sendSignupEmail(row: string[]) {
   if (!resend || !process.env.NOTIFY_EMAIL) return;
   const [submittedAt, fullName, email, challenge, behavior, motivation, referredBy, referralCode] = row;
   await resend.emails.send({
-    from: "PocketWize Waitlist <waitlist@getpocketwize.com>",
+    from: "Pocketwize Waitlist <waitlist@getpocketwize.com>",
     to: process.env.NOTIFY_EMAIL,
     subject: `New waitlist signup — ${fullName}`,
     text: [
-      `New PocketWize waitlist signup`,
+      `New Pocketwize waitlist signup`,
       ``,
       `Name:        ${fullName}`,
       `Email:       ${email}`,

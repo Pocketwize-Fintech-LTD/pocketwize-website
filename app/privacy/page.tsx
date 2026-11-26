@@ -3,7 +3,7 @@ import LegalPage, { LegalTable, type LegalSection } from "../components/LegalPag
 import { COMPANY, EFFECTIVE_DATE } from "../legal";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | PocketWize",
+  title: "Privacy Policy | Pocketwize",
   description:
     "How Pocketwize collects, uses and protects your personal and bank data under the Nigeria Data Protection Act 2023.",
   alternates: { canonical: "/privacy" },
@@ -98,6 +98,10 @@ const sections: LegalSection[] = [
             ["Read a document you upload and show you an analysis of it", "Contract"],
             ["Send sign-in codes, security alerts and service emails", "Contract"],
             ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
+            [
+              "Stop one person from opening several Pocketwize accounts, using a one-way fingerprint of the holders of banks you link and of the phone you link them from",
+              "Legitimate interest in preventing abuse of free plans and fraud",
+            ],
             ["Send tips or product news", "Consent, which you can turn off at any time"],
           ]}
         />
@@ -235,6 +239,10 @@ const sections: LegalSection[] = [
           head={["Data", "Kept for"]}
           rows={[
             ["Bank data", "While the account is linked; deleted when you unlink it"],
+            [
+              "One-way fingerprint of a linked bank's holder and of the phone used to link it",
+              "Until you delete your Pocketwize account, including after you unlink the bank",
+            ],
             ["Coach conversations", "12 months"],
             ["Uploaded files", "Not stored"],
             [
@@ -249,8 +257,28 @@ const sections: LegalSection[] = [
               "Your account after you delete it",
               "30 days, to deal with mistakes or disputes, then erased",
             ],
+            [
+              "A record that a deleted account existed (no readable personal data)",
+              "24 months, then erased",
+            ],
           ]}
         />
+        <p>
+          A fingerprint is a one-way code made, with a secret key, from the account
+          holder&apos;s name, the last 4 digits of their BVN, and the bank and last 4 digits
+          of the account number (for the phone, from an id the app creates). It cannot be
+          turned back into those details. We use it only to recognise the same person
+          opening another Pocketwize account.
+        </p>
+        <p>
+          When you delete your account, your personal and financial data is erased. We keep
+          only a short record that the account existed: the dates it was opened and
+          deleted, its plan, how many banks it linked, and one-way codes of its email
+          address and fingerprints. None of it can be read back as your name, email, BVN or
+          account number; the codes can only recognise the same person again, to prevent
+          fraud and repeat sign-ups or to answer a lawful request about a given email. It
+          is erased after 24 months.
+        </p>
         <p>We keep some records longer only where Nigerian law requires it.</p>
       </>
     ),
