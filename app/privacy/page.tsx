@@ -257,6 +257,10 @@ const sections: LegalSection[] = [
               "Your account after you delete it",
               "30 days, to deal with mistakes or disputes, then erased",
             ],
+            [
+              "A record that a deleted account existed (no readable personal data)",
+              "24 months, then erased",
+            ],
           ]}
         />
         <p>
@@ -264,7 +268,16 @@ const sections: LegalSection[] = [
           holder&apos;s name, the last 4 digits of their BVN, and the bank and last 4 digits
           of the account number (for the phone, from an id the app creates). It cannot be
           turned back into those details. We use it only to recognise the same person
-          opening another Pocketwize account, and delete it when you delete your account.
+          opening another Pocketwize account.
+        </p>
+        <p>
+          When you delete your account, your personal and financial data is erased. We keep
+          only a short record that the account existed: the dates it was opened and
+          deleted, its plan, how many banks it linked, and one-way codes of its email
+          address and fingerprints. None of it can be read back as your name, email, BVN or
+          account number; the codes can only recognise the same person again, to prevent
+          fraud and repeat sign-ups or to answer a lawful request about a given email. It
+          is erased after 24 months.
         </p>
         <p>We keep some records longer only where Nigerian law requires it.</p>
       </>
