@@ -50,8 +50,8 @@ const sections: LegalSection[] = [
               "Your bank, through our licensed open-banking partner, only for accounts you link",
             ],
             [
-              "App usage (only if you allow it)",
-              "Which screens you open and features you use, with the time and your device type. Never amounts, names or anything you type",
+              "App usage (unless you turn it off)",
+              "Which screens you open and features you use, with the time and your device type. Used only for our own totals and trends. Never amounts, names or anything you type",
               "The app",
             ],
             [
@@ -104,8 +104,8 @@ const sections: LegalSection[] = [
             ["Send sign-in codes, security alerts and service emails", "Contract"],
             ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
             [
-              "Understand which features help people, so we can improve the app (app usage)",
-              "Consent, which you can withdraw in Profile under Data & Privacy",
+              "Understand which features help people, so we can improve the app (app usage, in totals only)",
+              "Legitimate interest in improving the service. You can turn it off any time in Profile under Data & Privacy",
             ],
             [
               "Stop one person from opening several Pocketwize accounts, using a one-way fingerprint of the holders of banks you link and of the phone you link them from",
