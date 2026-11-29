@@ -323,8 +323,9 @@ const sections: LegalSection[] = [
       <p>
         Under the NDPA you can access your data, correct it, delete it, receive a copy in
         a portable format, object to or restrict its use, and withdraw consent at any
-        time. In the app, Settings lets you download your data, unlink banks and delete
-        your account. For anything else, write to {mail}; we reply within 30 days. You may
+        time. In the app you can unlink banks and delete your account. To get a copy of
+        your data, or for anything else, ask in Chat with Support or write to {mail}; we
+        reply within 30 days. You may
         also complain to the NDPC at{" "}
         <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer">
           ndpc.gov.ng
