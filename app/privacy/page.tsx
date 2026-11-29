@@ -218,8 +218,7 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          You can ask us for the names of these providers at any time (see &ldquo;Contact
-          us&rdquo;).
+          You can ask us for the names of these providers at any time (see &ldquo;Contact&rdquo;).
         </p>
         <p>
           We also disclose data when Nigerian law, a court or a regulator requires it, or
