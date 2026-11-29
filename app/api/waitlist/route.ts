@@ -80,7 +80,7 @@ async function appendToSheet(row: string[]) {
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
     range: "Sheet1!A:H",
-    valueInputOption: "USER_ENTERED",
+    valueInputOption: "RAW",
     insertDataOption: "INSERT_ROWS",
     requestBody: { values: [row] },
   });
