@@ -2,9 +2,6 @@ import { google } from "googleapis";
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
-// Instantiate lazily: constructing Resend with a missing key throws, which
-// would crash the build when Next.js evaluates this module. Email is optional,
-// so only create the client when the key is actually present.
 let resendClient: Resend | null = null;
 function getResend(): Resend | null {
   if (!process.env.RESEND_API_KEY) return null;
@@ -89,8 +86,6 @@ async function appendToSheet(row: string[]) {
   });
 }
 
-// Simple in-process rate limiter: max 3 submissions per IP per hour.
-// Works on a single Vercel instance; good enough for a waitlist form.
 const ipSubmissions = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(ip: string): boolean {

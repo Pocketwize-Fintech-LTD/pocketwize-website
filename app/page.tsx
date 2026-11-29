@@ -21,7 +21,6 @@ export default function Home() {
         <Benefits />
         <HowItWorks />
         <Features />
-        {/* <Showcase /> */}
         <Trust />
         <FinalCTA />
       </main>
