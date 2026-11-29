@@ -171,7 +171,7 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Photos, screenshots, scanned PDFs and receipts</strong> are sent to an AI
-            model provider (Google Gemini, through OpenRouter) so the text can be read. The
+            model provider (Anthropic Claude, through OpenRouter) so the text can be read. The
             image is sent as it is, so it includes whatever the document shows, such as
             names and account numbers. The provider reads it to return the text and, under
             the settings we use, does not keep it or use it to train its models.
@@ -199,7 +199,9 @@ const sections: LegalSection[] = [
             <strong>Mono</strong> — identity verification (BVN Lookup, through NIBSS iGree)
           </li>
           <li>
-            <strong>AI model providers</strong>{" "}(through OpenRouter, and Google Gemini) — AI
+            <strong>AI model providers</strong>{" "}(Anthropic Claude through OpenRouter, with
+            Google Gemini as a backup; only providers that do not keep or train on what they
+            receive) — AI
             Coach answers and reading uploaded photos. For the Coach they receive your
             questions and the figures needed to answer them: totals, categories, the names of
             known merchants and subscriptions, your goals and your banks&rsquo; names. Full
@@ -210,7 +212,18 @@ const sections: LegalSection[] = [
           <li><strong>Brevo</strong> — email delivery</li>
           <li><strong>Cloudinary</strong> — profile photo storage</li>
           <li><strong>Expo</strong> — push notifications</li>
-          <li>Our cloud hosting and database providers</li>
+          <li>
+            <strong>Sentry</strong> — crash and error reports, to find and fix faults. A report
+            holds your account id, device type and what went wrong, never your transactions,
+            balances, messages, email or IP address
+          </li>
+          <li>
+            <strong>DigitalOcean</strong> — the servers and database where Pocketwize runs
+          </li>
+          <li>
+            <strong>Cloudflare</strong> — protects our servers from attacks and passes your
+            connection to them (it sees your IP address and device, not your account data)
+          </li>
         </ul>
         <p>
           We also disclose data when Nigerian law, a court or a regulator requires it, or
