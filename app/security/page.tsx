@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>All traffic between the app, our servers and our providers is encrypted (HTTPS/TLS).</li>
-        <li>Passwords are stored only as one-way Argon2 hashes; we cannot read them.</li>
+        <li>Passwords are stored only in a one-way scrambled form; we cannot read them.</li>
         <li>
           Sign-in sessions expire, rotate every time they are used, and are all signed out
           if an old one is ever reused.

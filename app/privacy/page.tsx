@@ -42,12 +42,12 @@ const sections: LegalSection[] = [
             [
               "Identity verification",
               "Your BVN, and the details registered on it that NIBSS returns once you confirm a code sent to your phone or email (see “Your BVN” below)",
-              "You, and NIBSS through Mono’s BVN Lookup",
+              "You, and NIBSS through our licensed verification partner",
             ],
             [
               "Bank data",
               "Account names and numbers, balances, transactions and descriptions, the BVN's last 4 digits on each account",
-              "Your bank, through Mono, only for accounts you link",
+              "Your bank, through our licensed open-banking partner, only for accounts you link",
             ],
             [
               "Your organisation of it",
@@ -68,8 +68,8 @@ const sections: LegalSection[] = [
           ]}
         />
         <p>
-          We do not collect your bank login details. You enter them only in Mono&rsquo;s
-          secure screen, and they never reach us.
+          We do not collect your bank login details. You enter them only in our
+          open-banking partner&rsquo;s secure screen, and they never reach us.
         </p>
       </>
     ),
@@ -117,8 +117,8 @@ const sections: LegalSection[] = [
     title: "Your BVN",
     body: (
       <p>
-        To verify your BVN we use Mono&rsquo;s BVN Lookup, which runs on NIBSS&rsquo;s
-        iGree consent service. You enter your BVN, NIBSS sends a code to a phone number or
+        To verify your BVN we use a licensed verification partner connected to NIBSS. You
+        enter your BVN, NIBSS sends a code to a phone number or
         email registered on it, and when you enter the code NIBSS returns the details held
         for that BVN, which can include your name, date of birth, phone numbers, email,
         address, NIN and photo. We use them only to confirm the BVN is yours. We keep only
@@ -170,8 +170,8 @@ const sections: LegalSection[] = [
             provider sees them.
           </li>
           <li>
-            <strong>Photos, screenshots, scanned PDFs and receipts</strong> are sent to an AI
-            model provider (Google Gemini, through OpenRouter) so the text can be read. The
+            <strong>Photos, screenshots, scanned PDFs and receipts</strong> are sent to our AI
+            technology partner so the text can be read. The
             image is sent as it is, so it includes whatever the document shows, such as
             names and account numbers. The provider reads it to return the text and, under
             the settings we use, does not keep it or use it to train its models.
@@ -194,24 +194,32 @@ const sections: LegalSection[] = [
           and only what each one needs:
         </p>
         <ul>
-          <li><strong>Mono</strong> — bank account linking and data</li>
           <li>
-            <strong>Mono</strong> — identity verification (BVN Lookup, through NIBSS iGree)
+            <strong>Open-banking and identity verification partners</strong> (licensed in
+            Nigeria) — to link the bank accounts you choose and to verify your BVN
           </li>
           <li>
-            <strong>AI model providers</strong>{" "}(through OpenRouter, and Google Gemini) — AI
-            Coach answers and reading uploaded photos. For the Coach they receive your
-            questions and the figures needed to answer them: totals, categories, the names of
-            known merchants and subscriptions, your goals and your banks&rsquo; names. Full
-            transaction descriptions are not sent, account numbers, phone numbers and emails
-            are masked, and your profile details are not sent. For a photo or scanned
-            document you upload, they receive the image (see above)
+            <strong>AI technology partners</strong> — to answer your AI Coach questions and to
+            read photos you upload. They receive only what each request needs (totals,
+            categories, known merchant names, your goals), never your full transaction
+            descriptions or profile details; account numbers, phone numbers and emails are
+            masked. Under our agreements they do not keep your data or use it to train their
+            models
           </li>
-          <li><strong>Brevo</strong> — email delivery</li>
-          <li><strong>Cloudinary</strong> — profile photo storage</li>
-          <li><strong>Expo</strong> — push notifications</li>
-          <li>Our cloud hosting and database providers</li>
+          <li>
+            <strong>Cloud hosting, security and reliability providers</strong> — to run and
+            protect our servers and to find and fix faults
+          </li>
+          <li>
+            <strong>Communication providers</strong> — to send you emails and notifications
+          </li>
+          <li>
+            <strong>Storage providers</strong> — to keep your profile photo
+          </li>
         </ul>
+        <p>
+          You can ask us for the names of these providers at any time (see &ldquo;Contact&rdquo;).
+        </p>
         <p>
           We also disclose data when Nigerian law, a court or a regulator requires it, or
           to protect users from fraud.
@@ -250,7 +258,7 @@ const sections: LegalSection[] = [
               "Until you delete them in Profile, or delete your account",
             ],
             ["In-app notifications", "12 months"],
-            ["Mono delivery records", "30 days"],
+            ["Bank connection updates", "30 days"],
             ["Expired sign-in sessions", "30 days"],
             ["Security and audit log", "24 months"],
             [
