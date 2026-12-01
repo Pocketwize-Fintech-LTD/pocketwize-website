@@ -61,6 +61,11 @@ const sections: LegalSection[] = [
             ],
             ["Coach conversations", "What you ask the AI Coach and its answers", "You"],
             [
+              "Voice typing",
+              "If you speak a question to the Coach, your phone's own speech service (Apple on iPhone, Google on Android) turns it into text. Pocketwize receives only the text; we never receive or keep the audio",
+              "You, through your phone",
+            ],
+            [
               "Documents you upload",
               "A bank statement, screenshot or receipt you upload in the AI Coach, and the transactions read from it if you keep them for the Coach (see “Documents you upload” below)",
               "You",
