@@ -230,6 +230,11 @@ const sections: LegalSection[] = [
           <li>
             <strong>Storage providers</strong> — to keep your profile photo
           </li>
+          <li>
+            <strong>App stores and a subscription management provider</strong> — if you
+            buy a paid plan, to take payment and confirm your subscription. Payment is made
+            through Apple or Google; we never see your card details
+          </li>
         </ul>
         <p>
           You can ask us for the names of these providers at any time (see &ldquo;Contact&rdquo;).
@@ -246,9 +251,12 @@ const sections: LegalSection[] = [
     title: "Transfers outside Nigeria",
     body: (
       <p>
-        Some providers process data outside Nigeria. We use them only where the
-        NDPA&rsquo;s conditions for transfer are met, such as adequate protection or
-        appropriate contractual safeguards.
+        Our servers and main database are hosted in the United Kingdom (London). Some of
+        our providers also process data outside Nigeria. We use them only where the
+        NDPA&rsquo;s conditions for transfer are met: the country offers adequate
+        protection, or we have written contractual safeguards with the provider. Data sent
+        to and stored with them is encrypted, and only Pocketwize systems can reach our
+        database.
       </p>
     ),
   },
@@ -276,6 +284,10 @@ const sections: LegalSection[] = [
             ["Bank connection updates", "30 days"],
             ["Expired sign-in sessions", "30 days"],
             ["Security and audit log", "24 months"],
+            [
+              "Backups",
+              "Deleted data can stay in encrypted backups for up to 30 days, then it is overwritten",
+            ],
             [
               "Your account after you delete it",
               "30 days, to deal with mistakes or disputes, then erased",
@@ -311,7 +323,7 @@ const sections: LegalSection[] = [
     title: "Security",
     body: (
       <p>
-        Data is encrypted in transit; passwords and sign-in tokens are stored only as
+        Data is encrypted in transit and at rest, including backups; passwords and sign-in tokens are stored only as
         one-way hashes; sign-in tokens on your phone sit in its secure keychain; access is
         limited to staff who need it, and actions on your data, such as exports, deletions
         and unlinking a bank, are logged. No system is
@@ -319,6 +331,30 @@ const sections: LegalSection[] = [
         within 72 hours and tell you without delay. More on our{" "}
         <a href="/security">Security</a> page.
       </p>
+    ),
+  },
+  {
+    id: "delete-account",
+    title: "Delete your account",
+    body: (
+      <>
+        <p>
+          <strong>In the app:</strong> Profile, then Data &amp; Privacy, then Delete
+          Account, and confirm it is you.
+        </p>
+        <p>
+          <strong>Without the app:</strong> email {mail} from your account email with the
+          subject &ldquo;Delete my account&rdquo;. We may ask you to confirm it is you.
+        </p>
+        <p>
+          Your account is held for 30 days in case of a mistake or dispute, then erased,
+          along with your linked bank data, transactions, budgets, goals, Coach
+          conversations and notifications. Linked banks are disconnected. What we keep
+          afterwards is described in &ldquo;How long we keep it&rdquo;. Deleting your
+          account does not cancel a subscription bought through the App Store or Google
+          Play; cancel it in your phone&rsquo;s subscription settings first.
+        </p>
+      </>
     ),
   },
   {
