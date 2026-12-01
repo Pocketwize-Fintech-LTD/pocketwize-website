@@ -50,11 +50,21 @@ const sections: LegalSection[] = [
               "Your bank, through our licensed open-banking partner, only for accounts you link",
             ],
             [
+              "App usage (unless you ask us to stop)",
+              "Which screens you open and features you use, with the time and your device type. Used only for our own totals and trends. Never amounts, names or anything you type",
+              "The app",
+            ],
+            [
               "Your organisation of it",
               "Category labels, budgets, goals, subscription names you set",
               "You",
             ],
             ["Coach conversations", "What you ask the AI Coach and its answers", "You"],
+            [
+              "Voice typing",
+              "If you speak a question to the Coach, your phone's own speech service (Apple on iPhone, Google on Android) turns it into text. Pocketwize receives only the text; we never receive or keep the audio",
+              "You, through your phone",
+            ],
             [
               "Documents you upload",
               "A bank statement, screenshot or receipt you upload in the AI Coach, and the transactions read from it if you keep them for the Coach (see “Documents you upload” below)",
@@ -98,6 +108,10 @@ const sections: LegalSection[] = [
             ["Read a document you upload and show you an analysis of it", "Contract"],
             ["Send sign-in codes, security alerts and service emails", "Contract"],
             ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
+            [
+              "Understand which features help people, so we can improve the app (app usage, in totals only)",
+              "Legitimate interest in improving the service. You can object at any time: ask in Chat with Support (More → Help) or email hello@getpocketwize.com, and we stop counting your usage",
+            ],
             [
               "Stop one person from opening several Pocketwize accounts, using a one-way fingerprint of the holders of banks you link and of the phone you link them from",
               "Legitimate interest in preventing abuse of free plans and fraud",
@@ -216,6 +230,11 @@ const sections: LegalSection[] = [
           <li>
             <strong>Storage providers</strong> — to keep your profile photo
           </li>
+          <li>
+            <strong>App stores and a subscription management provider</strong> — if you
+            buy a paid plan, to take payment and confirm your subscription. Payment is made
+            through Apple or Google; we never see your card details
+          </li>
         </ul>
         <p>
           You can ask us for the names of these providers at any time (see &ldquo;Contact&rdquo;).
@@ -232,9 +251,12 @@ const sections: LegalSection[] = [
     title: "Transfers outside Nigeria",
     body: (
       <p>
-        Some providers process data outside Nigeria. We use them only where the
-        NDPA&rsquo;s conditions for transfer are met, such as adequate protection or
-        appropriate contractual safeguards.
+        Our servers and main database are hosted in the United Kingdom (London). Some of
+        our providers also process data outside Nigeria. We use them only where the
+        NDPA&rsquo;s conditions for transfer are met: the country offers adequate
+        protection, or we have written contractual safeguards with the provider. Data sent
+        to and stored with them is encrypted, and only Pocketwize systems can reach our
+        database.
       </p>
     ),
   },
@@ -258,9 +280,14 @@ const sections: LegalSection[] = [
               "Until you delete them in Profile, or delete your account",
             ],
             ["In-app notifications", "12 months"],
+            ["App usage", "13 months, or until you delete your account"],
             ["Bank connection updates", "30 days"],
             ["Expired sign-in sessions", "30 days"],
             ["Security and audit log", "24 months"],
+            [
+              "Backups",
+              "Deleted data can stay in encrypted backups for up to 30 days, then it is overwritten",
+            ],
             [
               "Your account after you delete it",
               "30 days, to deal with mistakes or disputes, then erased",
@@ -296,7 +323,7 @@ const sections: LegalSection[] = [
     title: "Security",
     body: (
       <p>
-        Data is encrypted in transit; passwords and sign-in tokens are stored only as
+        Data is encrypted in transit and at rest, including backups; passwords and sign-in tokens are stored only as
         one-way hashes; sign-in tokens on your phone sit in its secure keychain; access is
         limited to staff who need it, and actions on your data, such as exports, deletions
         and unlinking a bank, are logged. No system is
@@ -307,14 +334,39 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "delete-account",
+    title: "Delete your account",
+    body: (
+      <>
+        <p>
+          <strong>In the app:</strong> Profile, then Data &amp; Privacy, then Delete
+          Account, and confirm it is you.
+        </p>
+        <p>
+          <strong>Without the app:</strong> email {mail} from your account email with the
+          subject &ldquo;Delete my account&rdquo;. We may ask you to confirm it is you.
+        </p>
+        <p>
+          Your account is held for 30 days in case of a mistake or dispute, then erased,
+          along with your linked bank data, transactions, budgets, goals, Coach
+          conversations and notifications. Linked banks are disconnected. What we keep
+          afterwards is described in &ldquo;How long we keep it&rdquo;. Deleting your
+          account does not cancel a subscription bought through the App Store or Google
+          Play; cancel it in your phone&rsquo;s subscription settings first.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "rights",
     title: "Your rights",
     body: (
       <p>
         Under the NDPA you can access your data, correct it, delete it, receive a copy in
         a portable format, object to or restrict its use, and withdraw consent at any
-        time. In the app, Settings lets you download your data, unlink banks and delete
-        your account. For anything else, write to {mail}; we reply within 30 days. You may
+        time. In the app you can unlink banks and delete your account. To get a copy of
+        your data, or for anything else, ask in Chat with Support or write to {mail}; we
+        reply within 30 days. You may
         also complain to the NDPC at{" "}
         <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer">
           ndpc.gov.ng

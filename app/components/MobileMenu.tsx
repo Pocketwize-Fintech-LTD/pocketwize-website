@@ -8,7 +8,6 @@ type NavLink = { label: string; href: string };
 export default function MobileMenu({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
 
-  // Lock background scroll while the menu is open.
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
@@ -18,7 +17,6 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
     };
   }, [open]);
 
-  // Close on Escape.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -68,7 +66,6 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
 
       {open && (
         <>
-          {/* Click-catcher to close on outside tap. */}
           <button
             aria-hidden
             tabIndex={-1}

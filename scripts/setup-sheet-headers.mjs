@@ -16,7 +16,6 @@ const auth = new google.auth.JWT({
 
 const sheets = google.sheets({ version: "v4", auth });
 
-// Step 1: insert a blank row at the very top (index 0)
 await sheets.spreadsheets.batchUpdate({
   spreadsheetId: sheetId,
   requestBody: {
@@ -31,7 +30,6 @@ await sheets.spreadsheets.batchUpdate({
   },
 });
 
-// Step 2: write headers into that new row 1
 await sheets.spreadsheets.values.update({
   spreadsheetId: sheetId,
   range: "Sheet1!A1:H1",

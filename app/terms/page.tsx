@@ -131,7 +131,11 @@ const sections: LegalSection[] = [
         paid, and payments are not refunded except where Nigerian consumer law (including
         the FCCPA 2018) requires. If you subscribe through the Apple App Store or Google
         Play, that store takes the payment and handles renewal, cancellation and refunds
-        under its own terms; manage it in your store account settings.
+        under its own terms; manage it in your store account settings. Subscriptions renew
+        automatically unless you turn off auto-renew at least 24 hours before the period ends.
+        If a price changes, your store tells you first and the new price applies only from your
+        next renewal. Deleting your Pocketwize account does not cancel a store subscription;
+        cancel it in your store account settings.
       </p>
     ),
   },

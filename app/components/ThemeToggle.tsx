@@ -2,8 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 
-// The <html> `dark` class is the source of truth (set by the boot script
-// in layout.tsx). Subscribe to it so the icon always reflects reality.
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
@@ -22,10 +20,6 @@ export default function ThemeToggle() {
   function toggle() {
     const next = !dark;
     document.documentElement.classList.toggle("dark", next);
-    // Keep the browser-chrome color (iOS status bar, Android toolbar) in sync.
-    // iOS Safari frequently won't repaint the chrome when only the existing
-    // meta's `content` changes, so replace the whole <meta> node to force an
-    // immediate update.
     document.querySelector('meta[name="theme-color"]')?.remove();
     const meta = document.createElement("meta");
     meta.name = "theme-color";
@@ -34,7 +28,6 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
-      /* ignore storage failures (private mode, etc.) */
     }
   }
 
@@ -46,7 +39,6 @@ export default function ThemeToggle() {
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-mute transition-colors hover:border-ink/30 hover:text-ink"
     >
-      {/* Sun when dark (click → light), moon when light (click → dark) */}
       {dark ? (
         <svg
           aria-hidden

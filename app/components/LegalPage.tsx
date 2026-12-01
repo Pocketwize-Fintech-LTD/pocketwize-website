@@ -5,11 +5,6 @@ import Nav from "./Nav";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
-/**
- * The shared layout for Privacy, Terms and Security: a title block, a
- * contents list (sticky beside the text on wide screens, above it on phones)
- * and numbered sections that can be linked to (/privacy#rights).
- */
 export default function LegalPage({
   eyebrow,
   title,
@@ -82,7 +77,6 @@ export default function LegalPage({
   );
 }
 
-/** A two- or three-column table that scrolls sideways on a narrow phone instead of overflowing. */
 export function LegalTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="my-5 overflow-x-auto rounded-xl border border-line">
