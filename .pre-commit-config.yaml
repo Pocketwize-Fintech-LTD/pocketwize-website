@@ -1,5 +1,3 @@
-# Blocks a commit that contains a secret (API key, token, password). Set up once per
-# clone with: brew install gitleaks pre-commit && pre-commit install
 repos:
   - repo: local
     hooks:
