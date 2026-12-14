@@ -47,7 +47,12 @@ const sections: LegalSection[] = [
             [
               "Bank data",
               "Account names and numbers, balances, transactions and descriptions, the BVN's last 4 digits on each account",
-              "Your bank, through our licensed open-banking partner, only for accounts you link",
+              "Your bank, through our licensed open-banking partner, only for accounts you link; or a bank statement or bank alert emails you choose to add (see below)",
+            ],
+            [
+              "Bank alert emails",
+              "If you connect Gmail: the date, amount, description and balance read from the alert emails your bank sends you. Not the emails themselves (see “Bank alert emails in Gmail” below)",
+              "Your Gmail, with your permission",
             ],
             [
               "App usage (unless you ask us to stop)",
@@ -67,7 +72,7 @@ const sections: LegalSection[] = [
             ],
             [
               "Documents you upload",
-              "A bank statement, screenshot or receipt you upload in the AI Coach, and the transactions read from it if you keep them for the Coach (see “Documents you upload” below)",
+              "A bank statement you add for a bank (see “Bank statements you add” below), or a bank statement, screenshot or receipt you upload in the AI Coach, and the transactions read from it (see “Documents you upload” below)",
               "You",
             ],
             [
@@ -106,6 +111,14 @@ const sections: LegalSection[] = [
             ],
             ["Answer your questions in the AI Coach", "Contract"],
             ["Read a document you upload and show you an analysis of it", "Contract"],
+            [
+              "Bring in your transactions from a bank statement you add, or from your bank's alert emails if you connect Gmail",
+              "Consent, which you can withdraw by disconnecting Gmail or removing the bank",
+            ],
+            [
+              "Sort a payment to a business we do not recognise, by asking an AI partner what kind of business the name is (the business name only)",
+              "Legitimate interest in showing you accurate spending categories",
+            ],
             ["Send sign-in codes, security alerts and service emails", "Contract"],
             ["Keep the service secure, find faults, and prevent abuse", "Legitimate interest"],
             [
@@ -199,6 +212,73 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "statements",
+    title: "Bank statements you add",
+    body: (
+      <>
+        <p>
+          When you add a bank, you can upload its statement (PDF or CSV) instead of linking
+          the bank. We read the transactions in it and show them on your Home and Insights
+          screens like a linked bank&rsquo;s. Upload only statements that are yours.
+        </p>
+        <ul>
+          <li>
+            <strong>The file is never stored.</strong> It is read in memory and discarded.
+          </li>
+          <li>
+            <strong>A statement password</strong> is used only to open the file. We never keep
+            it.
+          </li>
+          <li>
+            The transactions read from it (date, amount, description, balance) are kept with
+            your account until you delete them or your account.
+          </li>
+          <li>Statements are read by our own software. No AI provider sees them.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "gmail",
+    title: "Bank alert emails in Gmail",
+    body: (
+      <>
+        <p>
+          For some banks you can connect Gmail so we can bring in your transactions from the
+          alert emails your bank sends you.
+        </p>
+        <ul>
+          <li>
+            We ask Google for read-only access, and we only search for emails from the banks
+            you choose. We cannot send, delete or change any email.
+          </li>
+          <li>
+            From each bank alert we keep only the transaction: date, amount, description and
+            balance. The email itself is never stored or logged, and no person at Pocketwize
+            reads your emails.
+          </li>
+          <li>
+            The key Google gives us is stored encrypted. Disconnect Gmail in the app at any
+            time: we tell Google to cancel our access and delete the key. You can also remove
+            our access in your Google Account settings.
+          </li>
+          <li>
+            We never use Gmail data for advertising, never sell it, and never use it to train
+            AI models.
+          </li>
+        </ul>
+        <p>
+          Pocketwize&rsquo;s use and transfer of information received from Google APIs adheres
+          to the{" "}
+          <a href="https://developers.google.com/terms/api-services-user-data-policy">
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "sharing",
     title: "Who we share it with",
     body: (
@@ -217,7 +297,9 @@ const sections: LegalSection[] = [
             read photos you upload. They receive only what each request needs (totals,
             categories, known merchant names, your goals), never your full transaction
             descriptions or profile details; account numbers, phone numbers and emails are
-            masked. Under our agreements they do not keep your data or use it to train their
+            masked. To sort a payment to a business we do not recognise, we send only the
+            business name (for example &ldquo;Ade Ventures Ltd&rdquo;), never a person&rsquo;s
+            name, an amount, a date or who you are. Under our agreements they do not keep your data or use it to train their
             models
           </li>
           <li>

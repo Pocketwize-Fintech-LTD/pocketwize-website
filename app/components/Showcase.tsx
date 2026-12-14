@@ -21,7 +21,7 @@ const screens: Screen[] = [
     tag: "Dashboard",
     title: "Every account in one calm view",
     body: "Link your banks and see your true total balance the moment you open the app — plus what needs your attention today.",
-    points: ["Real balance across all accounts", "Read-only & bank-grade secure"],
+    points: ["Real balance across all accounts", "Read-only and encrypted"],
     image: dashboard,
     alt: "Pocketwize home screen showing total balance, connected accounts, and insights",
   },
