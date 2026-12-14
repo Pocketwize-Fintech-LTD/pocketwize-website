@@ -6,7 +6,7 @@ const steps = [
     number: "01",
     title: "Connect your accounts",
     body: "Securely link your bank or track spending manually whichever feels right. Setup takes about 60 seconds.",
-    micro: "Bank-grade · Read-only",
+    micro: "Encrypted · Read-only",
   },
   {
     number: "02",

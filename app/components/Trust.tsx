@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 import SecuredBy from "./SecuredBy";
 
 const guarantees = [
-  "Bank-level encryption",
+  "Encrypted connections",
   "Read-only financial connections",
   "Privacy-first architecture",
 ];
