@@ -6,4 +6,4 @@ export const COMPANY = {
   email: "hello@getpocketwize.com",
 } as const;
 
-export const EFFECTIVE_DATE = "14 December 2026";
+export const EFFECTIVE_DATE = "16 December 2026";
