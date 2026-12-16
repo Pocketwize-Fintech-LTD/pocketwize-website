@@ -297,7 +297,10 @@ const sections: LegalSection[] = [
             read photos you upload. They receive only what each request needs (totals,
             categories, known merchant names, your goals), never your full transaction
             descriptions or profile details; account numbers, phone numbers and emails are
-            masked. To sort a payment to a business we do not recognise, we send only the
+            masked. The names of people you pay or who pay you are replaced with a code before
+            anything reaches them, even when you type the name in a question, and the real name
+            is put back only in the answer you see. Other words you type in a question are sent
+            as you wrote them, so please do not type details you would not want shared. To sort a payment to a business we do not recognise, we send only the
             business name (for example &ldquo;Ade Ventures Ltd&rdquo;), never a person&rsquo;s
             name, an amount, a date or who you are. Under our agreements they do not keep your data or use it to train their
             models
