@@ -1,5 +1,6 @@
 import Benefits from "./components/Benefits";
 import Clarity from "./components/Clarity";
+import FAQ from "./components/FAQ";
 import Features from "./components/Features";
 import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
@@ -7,6 +8,7 @@ import Hero from "./components/Hero";
 import HowItWorks from "./components/HowItWorks";
 import Nav from "./components/Nav";
 import Problem from "./components/Problem";
+import Quiet from "./components/Quiet";
 import Showcase from "./components/Showcase";
 import Trust from "./components/Trust";
 
@@ -21,7 +23,10 @@ export default function Home() {
         <Benefits />
         <HowItWorks />
         <Features />
+        <Showcase />
+        <Quiet />
         <Trust />
+        <FAQ />
         <FinalCTA />
       </main>
       <Footer />

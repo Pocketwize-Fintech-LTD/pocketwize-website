@@ -29,6 +29,7 @@ const columns = [
       { label: "Overview", href: "/#how-it-works" },
       { label: "Features", href: "/#features" },
       { label: "Trust", href: "/#trust" },
+      { label: "FAQ", href: "/#faq" },
       { label: "Early access", href: "/#cta" },
     ],
   },

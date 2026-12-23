@@ -2,10 +2,22 @@ import Container from "./Container";
 import Reveal from "./Reveal";
 
 const problems = [
-  "You don’t always know where your money went.",
-  "Bank apps show transactions not understanding.",
-  "Financial advice online rarely fits Nigerian realities.",
-  "Budgeting apps feel like work instead of support.",
+  {
+    title: "You don’t always know where your money went.",
+    detail: "Transactions pile up with no story behind them — by month’s end it’s a blur.",
+  },
+  {
+    title: "Bank apps show transactions, not understanding.",
+    detail: "Rows of debits and credits, but nothing that tells you what they mean for you.",
+  },
+  {
+    title: "Financial advice online rarely fits Nigerian realities.",
+    detail: "Generic tips built for other economies, currencies, and spending habits.",
+  },
+  {
+    title: "Budgeting apps feel like work instead of support.",
+    detail: "Manual entry and rigid categories that fight how you actually live.",
+  },
 ];
 
 export default function Problem() {
@@ -23,15 +35,18 @@ export default function Problem() {
           {problems.map((problem, i) => (
             <Reveal
               as="li"
-              key={problem}
+              key={problem.title}
               delay={i * 90}
               className="group relative rounded-2xl border border-line bg-paper p-6 transition-colors hover:border-ink/15 sm:p-7"
             >
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-soft">
+              <span className="text-[12px] font-semibold tracking-[0.02em] text-soft">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="mt-3 text-[17px] leading-normal text-ink sm:text-[18px]">
-                {problem}
+              <p className="mt-3 text-[17px] font-medium leading-snug text-ink sm:text-[18px]">
+                {problem.title}
+              </p>
+              <p className="mt-2 text-[14px] leading-[1.6] text-mute">
+                {problem.detail}
               </p>
             </Reveal>
           ))}

@@ -1,24 +1,35 @@
 import Container from "./Container";
 import Reveal from "./Reveal";
 
-const steps = [
+type IconName = "link" | "activity" | "compass";
+
+const steps: {
+  number: string;
+  title: string;
+  body: string;
+  micro: string;
+  icon: IconName;
+}[] = [
   {
     number: "01",
     title: "Connect your accounts",
-    body: "Securely link your bank or track spending manually whichever feels right. Setup takes about 60 seconds.",
+    body: "Securely link your bank or track spending manually — whichever feels right. Setup takes about 60 seconds.",
     micro: "Bank-grade · Read-only",
+    icon: "link",
   },
   {
     number: "02",
     title: "Understand your financial patterns",
-    body: "Pocketwize analyzes your spending behavior, recurring expenses, and financial habits surfacing patterns you couldn’t see from inside.",
+    body: "Pocketwize analyzes your spending behavior, recurring expenses, and habits — surfacing patterns you couldn’t see from inside.",
     micro: "Behavior · Habits",
+    icon: "activity",
   },
   {
     number: "03",
     title: "Get smart guidance",
-    body: "Receive proactive insights, budgeting help, timely alerts, and personalized recommendations calibrated to your real life.",
+    body: "Receive proactive insights, budgeting help, timely alerts, and recommendations calibrated to your real life.",
     micro: "Proactive · Personalized",
+    icon: "compass",
   },
 ];
 
@@ -38,32 +49,65 @@ export default function HowItWorks() {
           </h2>
         </div>
 
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
-          {steps.map((step, i) => (
-            <Reveal
-              as="li"
-              key={step.number}
-              delay={i * 120}
-              className="relative flex flex-col bg-paper p-7 sm:p-8"
-            >
-              <div className="flex items-center justify-between">
-                <span className="pw-num text-[13px] font-medium tracking-wide text-soft">
+        <div className="relative mx-auto mt-16 max-w-5xl">
+          <ol className="grid gap-14 md:grid-cols-3 md:gap-10">
+            {steps.map((step, i) => (
+              <Reveal
+                as="li"
+                key={step.number}
+                delay={i * 120}
+                className="relative flex flex-col"
+              >
+                <span className="pw-display block text-[64px] font-bold leading-none tracking-[-0.02em] text-primary/35 sm:text-[72px]">
                   {step.number}
                 </span>
-                <span className="rounded-full bg-cream px-2.5 py-1 text-[11px] font-medium text-mute">
+
+                <span className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-cream px-2.5 py-1 text-[11px] font-medium text-mute">
+                  <StepIcon name={step.icon} />
                   {step.micro}
                 </span>
-              </div>
-              <h3 className="mt-7 text-[20px] font-medium leading-snug text-ink">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-[1.65] text-mute">
-                {step.body}
-              </p>
-            </Reveal>
-          ))}
-        </ol>
+
+                <h3 className="mt-4 text-[20px] font-medium leading-snug text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 max-w-xs text-[15px] leading-[1.65] text-mute">
+                  {step.body}
+                </p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
+  );
+}
+
+function StepIcon({ name }: { name: IconName }) {
+  const stroke = {
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    fill: "none" as const,
+  };
+  return (
+    <svg width="12" height="12" viewBox="0 0 18 18" className="text-primary" aria-hidden>
+      {name === "link" && (
+        <>
+          <path d="M7.5 10.5 10.5 7.5" {...stroke} />
+          <path d="M8 5.5 9.5 4a2.8 2.8 0 0 1 4 4l-1.5 1.5" {...stroke} />
+          <path d="M10 12.5 8.5 14a2.8 2.8 0 0 1-4-4L6 8.5" {...stroke} />
+        </>
+      )}
+      {name === "activity" && (
+        <path d="M2 9h3l1.5-4 3 8 1.5-4H16" {...stroke} />
+      )}
+      {name === "compass" && (
+        <>
+          <circle cx="9" cy="9" r="6.5" {...stroke} />
+          <path d="m11.5 6.5-3.2 1.4-1.4 3.2 3.2-1.4 1.4-3.2Z" {...stroke} />
+        </>
+      )}
+    </svg>
   );
 }
