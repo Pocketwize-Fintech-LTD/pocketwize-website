@@ -20,11 +20,11 @@ export default function Home() {
         <Hero />
         <Problem />
         <Clarity />
+        <Showcase />
+        <Quiet />
         <Benefits />
         <HowItWorks />
         <Features />
-        <Showcase />
-        <Quiet />
         <Trust />
         <FAQ />
         <FinalCTA />

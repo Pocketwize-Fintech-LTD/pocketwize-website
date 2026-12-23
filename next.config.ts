@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+// Next.js dev mode needs 'unsafe-eval' for React Fast Refresh / debugging.
+// Allow it only in development — production stays strict (no eval).
+const isDev = process.env.NODE_ENV !== "production";
+
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control",        value: "on" },
   { key: "X-Frame-Options",               value: "DENY" },
@@ -14,7 +18,7 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self'",

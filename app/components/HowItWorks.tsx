@@ -58,7 +58,7 @@ export default function HowItWorks() {
                 delay={i * 120}
                 className="relative flex flex-col"
               >
-                <span className="pw-display block text-[64px] font-bold leading-none tracking-[-0.02em] text-primary/35 sm:text-[72px]">
+                <span className="pw-display block text-[64px] font-bold leading-none tracking-[-0.02em] text-primary/60 sm:text-[72px]">
                   {step.number}
                 </span>
 
@@ -67,7 +67,7 @@ export default function HowItWorks() {
                   {step.micro}
                 </span>
 
-                <h3 className="mt-4 text-[20px] font-medium leading-snug text-ink">
+                <h3 className="mt-4 text-[20px] font-medium leading-snug text-ink sm:min-h-[3.5rem]">
                   {step.title}
                 </h3>
                 <p className="mt-2.5 max-w-xs text-[15px] leading-[1.65] text-mute">

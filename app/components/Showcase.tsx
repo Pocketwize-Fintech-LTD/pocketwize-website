@@ -96,7 +96,7 @@ export default function Showcase() {
                     onClick={() => select(t.key, i)}
                     className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors ${
                       selected
-                        ? "bg-white text-ink shadow-soft"
+                        ? "bg-white text-brand shadow-soft"
                         : "text-white/65 hover:text-white"
                     }`}
                   >
