@@ -1,6 +1,9 @@
-// Solid Ionicons (MIT, ionic.io/ionicons): the same icons the Pocketwize app uses.
+// Solid Ionicons (MIT, ionic.io/ionicons) plus the Material Design bank and bullseye-arrow icons
+// (Apache-2.0): the same icons the Pocketwize app uses.
 
 export type IonName =
+  | "bank"
+  | "goal"
   | "home"
   | "chatbubbles"
   | "flag"
@@ -33,7 +36,7 @@ export type IonName =
   | "calendar"
   | "cash";
 
-const ICONS: Record<IonName, { tag: string; a: Record<string, string> }[]> = {
+const ICONS: Record<Exclude<IonName, "bank" | "goal">, { tag: string; a: Record<string, string> }[]> = {
   "home": [
     { tag: "path", a: { d: "M261.56 101.28a8 8 0 00-11.06 0L66.4 277.15a8 8 0 00-2.47 5.79L63.9 448a32 32 0 0032 32H192a16 16 0 0016-16V328a8 8 0 018-8h80a8 8 0 018 8v136a16 16 0 0016 16h96.06a32 32 0 0032-32V282.94a8 8 0 00-2.47-5.79z" } },
     { tag: "path", a: { d: "M490.91 244.15l-74.8-71.56V64a16 16 0 00-16-16h-48a16 16 0 00-16 16v32l-57.92-55.38C272.77 35.14 264.71 32 256 32c-8.68 0-16.72 3.14-22.14 8.63l-212.7 203.5c-6.22 6-7 15.87-1.34 22.37A16 16 0 0043 267.56L250.5 69.28a8 8 0 0111.06 0l207.52 198.28a16 16 0 0022.59-.44c6.14-6.36 5.63-16.86-.76-22.97z" } },
@@ -164,7 +167,18 @@ export default function Ion({
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      {ICONS[name].map(({ tag, a }, i) => {
+      {name === "bank" ? (
+        // Material Design "bank": the same bank icon the Pocketwize app uses.
+        <path
+          transform="scale(21.333)"
+          d="M11.5,1L2,6V8H21V6M16,10V17H19V10M2,22H21V19H2M10,10V17H13V10M4,10V17H7V10H4Z"
+        />
+      ) : null}
+      {name === "goal" ? (
+        // Material Design "bullseye-arrow": the Goals icon in the Pocketwize app's tab bar.
+        <path transform="scale(21.333)" d="M12 2.016Q10.031 2.016 8.18 2.766Q6.328 3.516 4.922 4.922Q3.516 6.328 2.766 8.18Q2.016 10.031 2.016 12Q2.016 13.969 2.766 15.82Q3.516 17.672 4.922 19.078Q6.328 20.484 8.18 21.234Q10.031 21.984 12 21.984Q13.969 21.984 15.82 21.234Q17.672 20.484 19.078 19.078Q20.484 17.672 21.234 15.82Q21.984 13.969 21.984 12Q21.984 10.266 21.375 8.625L19.781 10.219Q20.016 11.109 20.016 12Q20.016 14.156 18.938 16.008Q17.859 17.859 16.008 18.938Q14.156 20.016 12 20.016Q9.844 20.016 7.992 18.938Q6.141 17.859 5.063 16.008Q3.984 14.156 3.984 12Q3.984 9.844 5.063 7.992Q6.141 6.141 7.992 5.063Q9.844 3.984 12 3.984Q12.891 3.984 13.781 4.219L15.422 2.578Q13.734 2.016 12 2.016ZM18.984 2.016 15 6V7.5L12.469 10.031Q12.281 9.984 12 9.984Q11.156 9.984 10.57 10.57Q9.984 11.156 9.984 12Q9.984 12.844 10.57 13.43Q11.156 14.016 12 14.016Q12.844 14.016 13.43 13.43Q14.016 12.844 14.016 12Q14.016 11.719 13.969 11.531L16.5 9H18L21.984 5.016H18.984ZM12 6Q10.359 6 8.977 6.797Q7.594 7.594 6.797 8.977Q6 10.359 6 12Q6 13.641 6.797 15.023Q7.594 16.406 8.977 17.203Q10.359 18 12 18Q13.641 18 15.023 17.203Q16.406 16.406 17.203 15.023Q18 13.641 18 12H15.984Q15.984 13.641 14.813 14.813Q13.641 15.984 12 15.984Q10.359 15.984 9.188 14.813Q8.016 13.641 8.016 12Q8.016 10.359 9.188 9.188Q10.359 8.016 12 8.016Z" />
+      ) : null}
+      {name !== "bank" && name !== "goal" && ICONS[name].map(({ tag, a }, i) => {
         if (tag === "circle") return <circle key={i} cx={a.cx} cy={a.cy} r={a.r} />;
         if (tag === "rect")
           return <rect key={i} x={a.x} y={a.y} width={a.width} height={a.height} rx={a.rx} ry={a.ry} />;

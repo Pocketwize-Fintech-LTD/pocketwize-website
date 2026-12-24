@@ -475,3 +475,35 @@ textarea.ea-input {
 .legal li + li { margin-top: 6px; }
 .legal a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 .legal strong { color: var(--color-ink); font-weight: 600; }
+
+/* A new notification drops in on top of the stack (Quiet section). */
+@keyframes pw-notif-in {
+  from {
+    opacity: 0;
+    translate: 0 -28px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+.pw-notif-in {
+  animation: pw-notif-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-notif-in {
+    animation: none;
+  }
+}
+.pw-notif-card {
+  background: rgb(255 255 255 / 0.82);
+  border-color: rgb(255 255 255 / 0.7);
+  box-shadow: 0 24px 50px -24px rgb(11 15 25 / 0.35);
+}
+.dark .pw-notif-card {
+  background: rgb(30 30 33 / 0.86);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.7);
+}

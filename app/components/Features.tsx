@@ -98,13 +98,13 @@ const ICON: Record<IconName, IonName> = {
   compass: "compass",
   lens: "search",
   pulse: "pulse",
-  target: "flag",
+  target: "goal",
 };
 
 function FeatureIcon({ name }: { name: IconName }) {
   return (
-    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-cream text-primary">
-      <Ion name={ICON[name]} size={20} />
+    <span className="inline-flex text-primary">
+      <Ion name={ICON[name]} size={30} />
     </span>
   );
 }

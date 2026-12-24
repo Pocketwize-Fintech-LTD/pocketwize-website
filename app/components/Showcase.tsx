@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Container from "./Container";
 import Ion, { type IonName } from "./Ion";
-import { IPhone, PhoneScreen } from "./PhoneScreens";
+import { AppPhone, ModeSwitch, useModeLoop } from "./PhoneScreens";
 
 type TabKey = "dashboard" | "coach" | "goals" | "budgets";
 
@@ -15,7 +15,7 @@ type Tab = {
   alt: string;
 };
 
-// Each tab shows its own example screen (see PhoneScreens.tsx).
+// Each tab shows a real screenshot of that app screen, looping light ↔ dark.
 const tabs: Tab[] = [
   {
     key: "dashboard",
@@ -50,6 +50,7 @@ const tabs: Tab[] = [
 export default function Showcase() {
   const [active, setActive] = useState<TabKey>("dashboard");
   const [dir, setDir] = useState<"left" | "right">("right");
+  const { mode, pick } = useModeLoop();
   const activeIndex = tabs.findIndex((t) => t.key === active);
   const current = tabs[activeIndex] ?? tabs[0];
   const slideClass = dir === "left" ? "pw-slide-from-left" : "pw-slide-from-right";
@@ -126,9 +127,10 @@ export default function Showcase() {
                 role="img"
                 aria-label={current.alt}
               >
-                <IPhone>
-                  <PhoneScreen screen={current.key} />
-                </IPhone>
+                <AppPhone screen={current.key} mode={mode} priority={current.key === "dashboard"} />
+              </div>
+              <div className="mt-6 flex justify-center">
+                <ModeSwitch mode={mode} onPick={pick} tone="dark" />
               </div>
             </div>
           </div>
@@ -141,7 +143,7 @@ export default function Showcase() {
 const TAB_ICON: Record<TabKey, IonName> = {
   dashboard: "home",
   coach: "chatbubbles",
-  goals: "flag",
+  goals: "goal",
   budgets: "wallet",
 };
 

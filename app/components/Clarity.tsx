@@ -88,8 +88,8 @@ const ICON: Record<IconName, IonName> = {
 
 function ClarityIcon({ name }: { name: IconName }) {
   return (
-    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-cream text-primary">
-      <Ion name={ICON[name]} size={20} />
+    <span className="inline-flex text-primary">
+      <Ion name={ICON[name]} size={30} />
     </span>
   );
 }

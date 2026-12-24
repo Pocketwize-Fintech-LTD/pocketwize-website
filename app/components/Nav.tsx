@@ -21,32 +21,32 @@ export const navItems: NavItem[] = [
         items: [
           {
             label: "Smart spending insights",
-            href: "/#features",
+            href: "/product#features",
             description: "See where your money actually goes.",
           },
           {
             label: "AI financial coach",
-            href: "/#features",
+            href: "/product#features",
             description: "Ask about your finances in plain language.",
           },
           {
             label: "Financial stress detection",
-            href: "/#features",
+            href: "/product#features",
             description: "Spot unhealthy patterns before they bite.",
           },
           {
             label: "Intelligent budgeting",
-            href: "/#features",
+            href: "/product#features",
             description: "Adaptive budgets, not rigid rules.",
           },
           {
             label: "Savings & goal tracking",
-            href: "/#features",
+            href: "/product#features",
             description: "Stay consistent without spreadsheets.",
           },
           {
             label: "Personalized alerts",
-            href: "/#features",
+            href: "/product#features",
             description: "Know before bills and low balances.",
           },
         ],
@@ -81,19 +81,19 @@ export const navItems: NavItem[] = [
         items: [
           {
             label: "Clarity, not stress",
-            href: "/#benefits",
+            href: "/why-pocketwize#benefits",
             description: "Understand spending, stay on your goals.",
           },
           {
             label: "Guidance that knows you",
-            href: "/#benefits",
+            href: "/why-pocketwize#benefits",
             description: "Adapts to your habits the more you use it.",
           },
         ],
       },
     ],
   },
-  { label: "Trust", href: "/#trust" },
+  { label: "Trust", href: "/trust" },
 ];
 
 export default function Nav() {

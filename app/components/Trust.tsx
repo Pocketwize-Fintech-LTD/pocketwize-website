@@ -35,7 +35,7 @@ const items: Item[] = [
   {
     title: "Registered Nigerian company",
     body: "Pocketwize Solutions Ltd, registered with the CAC (RC 9460345).",
-    icon: "business",
+    icon: "bank",
   },
 ];
 
@@ -52,16 +52,17 @@ export default function Trust() {
         <ul className="mx-auto mt-16 grid max-w-5xl gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <Reveal as="li" key={item.title} delay={(i % 3) * 80} className="flex flex-col items-center text-center">
-              <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-paper text-primary shadow-[0_8px_24px_-12px_rgba(11,15,25,0.25)] ring-1 ring-line">
+              {/* Plain ink icons, no background: black in light mode, white in dark, like Mono's mark. */}
+              <span className="flex h-10 items-center text-ink">
                 {item.icon === "mono" ? (
-                  <span className="w-11 text-ink [&_svg]:h-auto [&_svg]:w-full">
+                  <span className="w-[92px] [&_svg]:h-auto [&_svg]:w-full">
                     <MonoLogo />
                   </span>
                 ) : (
-                  <Ion name={item.icon} size={28} />
+                  <Ion name={item.icon} size={36} />
                 )}
               </span>
-              <h3 className="mt-5 text-[18px] font-semibold text-ink">{item.title}</h3>
+              <h3 className="mt-4 text-[18px] font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 max-w-[18rem] text-[14.5px] leading-[1.6] text-mute">{item.body}</p>
             </Reveal>
           ))}

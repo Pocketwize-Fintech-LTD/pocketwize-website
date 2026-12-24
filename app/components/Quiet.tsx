@@ -1,36 +1,39 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Container from "./Container";
 import Reveal from "./Reveal";
 import logoMark from "../../public/logo-mark.png";
 
-// Pocketwize only speaks up when something actually changed. These are the
-// kinds of alerts it would send — tap the top card to dismiss and reveal
-// the next.
-const insights: string[] = [
-  "Your food spending is 22% higher than usual this month.",
-  "You saved 44% this month — that's 24 points above your goal.",
-  "Net +₦155,000 for June. You earned more than you spent.",
-  "Heads up: your rent goal is 4 days from its deadline.",
+// The kind of alerts Pocketwize sends, shown as phone notifications that keep arriving
+// on a loop: the newest drops in on top and the oldest fades away. Example figures only.
+const alerts: { title: string; body: string }[] = [
+  { title: "Budget alert", body: "Your food spending is 22% higher than usual this month." },
+  { title: "Savings win", body: "You kept 42% of what came in this month. Nice one." },
+  { title: "Goal progress", body: "Rent 2027 is 60% funded. ₦360,000 to go." },
+  { title: "Heads up", body: "Your DStv renewal of ₦15,700 is due on Friday." },
+  { title: "Money in", body: "Salary of ₦455,000 landed in your UBA account." },
 ];
 
+const EVERY_MS = 2800;
+const SHOWN = 3; // cards visible in the stack
+
 export default function Quiet() {
-  const [index, setIndex] = useState(0);
+  // Grows forever; card n shows alerts[n % length], so the loop never ends.
+  const [count, setCount] = useState(SHOWN - 1);
+  const [paused, setPaused] = useState(false);
 
-  const dismiss = () => setIndex((v) => Math.min(v + 1, insights.length));
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setCount((c) => c + 1), EVERY_MS);
+    return () => clearInterval(t);
+  }, [paused]);
 
-  const done = index >= insights.length;
-
-  // Render each card keyed by its own identity so React keeps the same DOM
-  // node across renders — then its slot (pos) changes and CSS transitions the
-  // card smoothly into place. We include the just-dismissed card (pos -1) so it
-  // can glide up and fade out instead of vanishing.
-  const first = Math.max(0, index - 1);
-  const last = Math.min(insights.length - 1, index + 2);
-  const cards: number[] = [];
-  for (let i = first; i <= last; i += 1) cards.push(i);
+  // Newest first; one extra at the end so it can fade out instead of vanishing.
+  const ids: number[] = [];
+  for (let n = count; n > count - SHOWN - 1 && n >= 0; n -= 1) ids.push(n);
 
   return (
     <section
@@ -42,8 +45,7 @@ export default function Quiet() {
         className="pointer-events-none absolute inset-0 mask-[radial-gradient(70%_60%_at_50%_0%,black,transparent)] pw-grid-bg opacity-50"
       />
       <Container size="default" className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: headline + paragraphs */}
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
           <Reveal className="flex flex-col">
             <h2 className="pw-display text-[38px] font-medium leading-[1.06] text-ink sm:text-[50px] lg:text-[56px]">
               You shouldn&apos;t have to check your finances every day.
@@ -57,100 +59,55 @@ export default function Quiet() {
             </p>
           </Reveal>
 
-          {/* Right: interactive notification stack */}
-          <Reveal delay={120} className="flex flex-col items-center lg:items-start">
-            <div className="relative h-[124px] w-full max-w-sm">
-              {/* Empty state: every alert cleared. */}
-              <div
-                className={`absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-line bg-paper/60 text-center transition-opacity duration-300 ${
-                  done ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-              >
-                <p className="text-[15px] font-medium text-ink">
-                  All caught up. That&apos;s the point.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setIndex(0)}
-                  className="mt-3 rounded-full border border-line px-4 py-1.5 text-[13.5px] font-medium text-ink transition-colors hover:border-primary hover:text-primary"
+          <div
+            className="relative mx-auto h-[370px] w-full max-w-[460px]"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            aria-live="off"
+          >
+            {ids.map((n) => {
+              const pos = count - n; // 0 = newest on top
+              const leaving = pos >= SHOWN;
+              const alert = alerts[n % alerts.length];
+              return (
+                <div
+                  key={n}
+                  aria-hidden={pos !== 0}
+                  className={`absolute inset-x-0 top-0 ${pos === 0 && count >= SHOWN ? "pw-notif-in" : ""}`}
+                  style={{
+                    transform: `translate3d(0, ${Math.min(pos, SHOWN) * 118}px, 0) scale(${1 - Math.min(pos, SHOWN) * 0.04})`,
+                    opacity: leaving ? 0 : 1 - pos * 0.22,
+                    zIndex: 10 - pos,
+                    transition: "transform 0.7s cubic-bezier(0.22,1,0.36,1), opacity 0.6s ease",
+                  }}
                 >
-                  Show them again
-                </button>
-              </div>
-
-              {cards.map((i) => {
-                const pos = i - index; // -1 = leaving, 0 = top, 1/2 = behind
-                const isTop = pos === 0;
-                const leaving = pos < 0;
-                const text = insights[i];
-                // Each slot: how far down, how much smaller, how faded.
-                const offsetByPos: Record<number, number> = {
-                  [-1]: 38, // dismissed card recedes down, below the stack
-                  0: 0,
-                  1: 12,
-                  2: 24,
-                };
-                const scale = leaving ? 0.86 : 1 - pos * 0.05;
-                const opacity = leaving ? 0 : pos === 0 ? 1 : pos === 1 ? 0.6 : 0.3;
-
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={isTop ? dismiss : undefined}
-                    aria-label={isTop ? "Dismiss notification" : undefined}
-                    tabIndex={isTop ? 0 : -1}
-                    aria-hidden={!isTop}
-                    className={`absolute left-0 right-0 top-0 rounded-2xl border border-line bg-paper p-3.5 text-left ${
-                      isTop ? "cursor-pointer" : "pointer-events-none"
-                    }`}
-                    style={{
-                      transform: `translate3d(0, ${offsetByPos[pos] ?? 28}px, 0) scale(${scale})`,
-                      opacity,
-                      zIndex: leaving ? 0 : 10 - pos, // dismissed card tucks behind
-                      boxShadow:
-                        pos === 0
-                          ? "0 18px 40px -18px rgba(11,15,25,0.28)"
-                          : "var(--shadow-soft)",
-                      willChange: "transform, opacity",
-                      transition:
-                        "transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease",
-                    }}
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-primary-soft">
+                  <div className="pw-notif-card rounded-[26px] border p-5 backdrop-blur-xl">
+                    <div className="flex items-start gap-4">
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[13px] bg-brand">
                         <Image
                           src={logoMark}
                           alt=""
                           aria-hidden
-                          sizes="20px"
-                          className="h-5 w-5 select-none"
+                          sizes="28px"
+                          className="h-7 w-7 select-none brightness-0 invert"
                         />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[13px] font-semibold text-ink">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-mute">
                             Pocketwize
                           </span>
-                          <span className="text-[12px] text-mute">now</span>
+                          <span className="text-[13px] text-mute">{pos === 0 ? "now" : `${pos * 2}m ago`}</span>
                         </div>
-                        <p className="mt-0.5 text-[13px] leading-[1.45] text-ink-soft">
-                          {text}
-                        </p>
+                        <p className="mt-1 text-[17px] font-semibold leading-snug text-ink">{alert.title}</p>
+                        <p className="mt-0.5 text-[15.5px] leading-[1.45] text-ink-soft">{alert.body}</p>
                       </div>
                     </div>
-                  </button>
-                );
-              })}
-            </div>
-            <p
-              className={`mt-3 text-[13px] text-mute transition-opacity duration-300 ${
-                done ? "opacity-0" : "opacity-100"
-              }`}
-            >
-              Tap a card to dismiss it.
-            </p>
-          </Reveal>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </Container>
     </section>
