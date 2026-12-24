@@ -12,7 +12,7 @@ const quotes = [
     text: "I asked the AI Coach where my salary went and it showed me in seconds. Food and transport were eating more than I thought.",
   },
   {
-    name: "Enike Olaniyi",
+    name: "Joseph Olalere",
     text: "Seeing OPay and my bank account together in one place finally made budgeting make sense to me.",
   },
   {

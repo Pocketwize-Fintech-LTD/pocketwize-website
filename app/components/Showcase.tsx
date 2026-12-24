@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Container from "./Container";
 import Ion, { type IonName } from "./Ion";
-import { AppPhone, ModeSwitch, useAppMode } from "./PhoneScreens";
+import Image from "next/image";
+import { ModeSwitch, useAppMode } from "./PhoneScreens";
 
 type TabKey = "dashboard" | "coach" | "goals" | "budgets";
 
@@ -121,14 +122,30 @@ export default function Showcase() {
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 -z-0 h-[70%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-3xl"
             />
-            <div className="pw-float relative mx-auto w-[220px] sm:w-[260px] lg:mx-0 lg:w-[285px]">
+            <div className="pw-float relative mx-auto w-[230px] sm:w-[260px] lg:mx-0 lg:w-[300px]">
               <div
                 key={current.key}
                 className={`${slideClass} relative`}
                 role="img"
                 aria-label={current.alt}
               >
-                <AppPhone screen={current.key} mode={mode} priority={current.key === "dashboard"} />
+                {/* Same iPhone as the hero, with the real app screen inside (light and dark stacked). */}
+                <div className="relative aspect-[754/1570]">
+                  {(["light", "dark"] as const).map((m) => (
+                    <Image
+                      key={m}
+                      src={`/screens/phone-${current.key}-${m}.webp`}
+                      alt=""
+                      width={754}
+                      height={1570}
+                      sizes="(min-width: 1024px) 300px, 260px"
+                      className={`absolute inset-0 h-full w-full select-none transition-opacity duration-500 ${
+                        m === mode ? "opacity-100" : "opacity-0"
+                      }`}
+                      style={{ filter: "drop-shadow(0 28px 44px rgba(0,0,0,0.35))" }}
+                    />
+                  ))}
+                </div>
               </div>
               <div className="mt-6 flex justify-center">
                 <ModeSwitch mode={mode} onPick={pick} tone="dark" />

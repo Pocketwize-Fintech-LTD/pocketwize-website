@@ -507,10 +507,3 @@ textarea.ea-input {
   border-color: rgb(255 255 255 / 0.08);
   box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.7);
 }
-/* Black-and-white partner marks (Trust): flip to white in dark mode. */
-.pw-logo-mono {
-  filter: grayscale(1) contrast(1.4) brightness(0.55);
-}
-.dark .pw-logo-mono {
-  filter: grayscale(1) contrast(1.4) brightness(0.55) invert(1);
-}

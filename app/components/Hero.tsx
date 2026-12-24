@@ -1,6 +1,8 @@
-import { AppPhone } from "./PhoneScreens";
+import Image from "next/image";
 import Container from "./Container";
 import StoreBadges from "./StoreBadges";
+import heroImgLight from "../../public/iphone-16-light-hd.webp";
+import heroImgDark from "../../public/iphone-16-dark-hd.webp";
 
 export default function Hero() {
   return (
@@ -48,10 +50,30 @@ export default function Hero() {
                 className="pw-phone-glow pointer-events-none absolute inset-0 -z-10 translate-y-4 rounded-[3rem] bg-primary/18 blur-3xl"
               />
 
-              {/* Real app screen (AI Coach), following the site's light/dark theme. */}
-              <div className="pw-float relative w-[210px] sm:w-[240px] lg:w-[250px] xl:w-[270px]">
-                <AppPhone screen="coach" mode="light" priority className="pw-only-light w-full" />
-                <AppPhone screen="coach" mode="dark" className="pw-only-dark w-full" />
+              <div className="pw-float relative w-[162px] sm:w-[188px] lg:w-[210px] xl:w-[234px]">
+                <div
+                  aria-hidden
+                  className="pw-only-dark pointer-events-none absolute inset-0 z-10 rounded-[27px] sm:rounded-[31px] lg:rounded-[35px] xl:rounded-[39px]"
+                  style={{ boxShadow: "inset 0 0 0 7px #000" }}
+                />
+
+                <Image
+                  src={heroImgLight}
+                  alt="Pocketwize AI Coach — spending insights"
+                  priority
+                  unoptimized
+                  className="pw-only-light h-auto w-full select-none"
+                  style={{ filter: "drop-shadow(0 28px 44px rgba(0,0,0,0.18))" }}
+                />
+
+                <Image
+                  src={heroImgDark}
+                  alt="Pocketwize AI Coach — spending insights"
+                  priority
+                  unoptimized
+                  className="pw-only-dark h-auto w-full select-none"
+                  style={{ filter: "drop-shadow(0 28px 52px rgba(0,0,0,0.62))" }}
+                />
               </div>
             </div>
           </div>

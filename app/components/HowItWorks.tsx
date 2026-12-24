@@ -1,6 +1,6 @@
 import Container from "./Container";
 import Ion, { type IonName } from "./Ion";
-import DownloadPhone from "./DownloadPhone";
+import DownloadQR from "./DownloadQR";
 import StoreBadges from "./StoreBadges";
 
 const steps: { title: string; body: string; icon: IonName }[] = [
@@ -64,7 +64,7 @@ export default function HowItWorks() {
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
             />
-            <DownloadPhone className="w-[240px] sm:w-[270px]" />
+            <DownloadQR className="relative" />
           </div>
         </div>
       </Container>
