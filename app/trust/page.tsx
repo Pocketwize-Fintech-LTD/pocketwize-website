@@ -21,7 +21,7 @@ export default function TrustPage() {
       }
       intro="Pocketwize can see your transactions to explain them. It can never move your money."
     >
-      <Trust />
+      <Trust heading={false} />
       <FAQ />
     </SitePage>
   );

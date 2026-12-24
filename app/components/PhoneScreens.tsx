@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // Real screenshots of the Pocketwize app (made with a demo account and example data),
-// one per tab, in light and dark mode. Files live in public/screens/<key>-<mode>.webp.
+// one per tab, in light and dark mode (the visitor switches between them). Files live in public/screens/<key>-<mode>.webp.
 // The status bar is cut from the screenshots; the frame draws its own so all match.
 
 export type ScreenKey = "dashboard" | "coach" | "goals" | "budgets" | "insights";
@@ -94,19 +94,9 @@ export function PhoneScreen({
   );
 }
 
-/** Light ↔ dark on a loop; tapping the switch picks one and keeps the loop going from there. */
-export function useModeLoop(everyMs = 4000) {
-  const [mode, setMode] = useState<Mode>("light");
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setMode((m) => (m === "light" ? "dark" : "light")), everyMs);
-    return () => clearInterval(t);
-  }, [everyMs, tick]);
-  const pick = (m: Mode) => {
-    setMode(m);
-    setTick((n) => n + 1);
-  };
+/** Light or dark, changed only when the visitor taps the switch (owner, 24 Dec 2026). */
+export function useAppMode(initial: Mode = "light") {
+  const [mode, pick] = useState<Mode>(initial);
   return { mode, pick };
 }
 
@@ -164,25 +154,6 @@ export function ModeSwitch({
           {m}
         </button>
       ))}
-    </div>
-  );
-}
-
-/** A real app phone that loops light ↔ dark by itself, with the switch under it. */
-export function LoopingPhone({
-  screen,
-  className = "",
-  tone = "light",
-}: {
-  screen: ScreenKey;
-  className?: string;
-  tone?: "dark" | "light";
-}) {
-  const { mode, pick } = useModeLoop();
-  return (
-    <div className="flex flex-col items-center gap-5">
-      <AppPhone screen={screen} mode={mode} className={className} />
-      <ModeSwitch mode={mode} onPick={pick} tone={tone} />
     </div>
   );
 }

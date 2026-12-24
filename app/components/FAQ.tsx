@@ -25,7 +25,7 @@ const faqs: QA[] = [
   {
     question: "Is my financial data safe?",
     answer:
-      "Security is the foundation, not an afterthought. Pocketwize uses encrypted connections, read-only bank access, and a privacy-first design. We're a registered Nigerian company (RC 9460345) and registered with the NDPC. We never sell your data.",
+      "Security is the foundation, not an afterthought. Pocketwize uses encrypted connections, read-only bank access, and a privacy-first design. We're a registered Nigerian company and registered with the NDPC.",
   },
   {
     question: "How is the AI coach different from a budgeting app?",

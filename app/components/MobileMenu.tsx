@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { NavItem } from "./Nav";
 
 export default function MobileMenu({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +30,7 @@ export default function MobileMenu({ items }: { items: NavItem[] }) {
   const close = () => setOpen(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -83,7 +85,10 @@ export default function MobileMenu({ items }: { items: NavItem[] }) {
                     key={item.label}
                     href={item.href}
                     onClick={close}
-                    className="rounded-lg px-2 py-3 text-[15px] font-medium text-mute transition-colors hover:bg-cream hover:text-ink"
+                    aria-current={item.href === pathname ? "page" : undefined}
+                    className={`rounded-lg px-2 py-3 text-[15px] font-medium transition-colors hover:bg-cream hover:text-ink ${
+                      item.href === pathname ? "bg-primary-soft text-primary" : "text-mute"
+                    }`}
                   >
                     {item.label}
                   </a>

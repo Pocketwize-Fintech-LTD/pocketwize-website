@@ -1,6 +1,6 @@
 import Container from "./Container";
 import Ion, { type IonName } from "./Ion";
-import { LoopingPhone } from "./PhoneScreens";
+import DownloadPhone from "./DownloadPhone";
 import StoreBadges from "./StoreBadges";
 
 const steps: { title: string; body: string; icon: IonName }[] = [
@@ -16,7 +16,7 @@ const steps: { title: string; body: string; icon: IonName }[] = [
   },
   {
     title: "Ask your AI Coach",
-    body: "See where your money goes and ask questions in plain words.",
+    body: "After linking your banks, ask your coach and see advanced analytics.",
     icon: "chatbubbles",
   },
 ];
@@ -33,7 +33,7 @@ export default function HowItWorks() {
           <StoreBadges className="mt-8 justify-center" />
         </div>
 
-        <div className="mx-auto mt-20 grid max-w-6xl items-start gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 items-start gap-14 sm:mt-20 sm:gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
           <ol className="relative lg:pt-10">
             {steps.map((step, i) => (
               <li key={step.title} className="relative flex gap-6 pb-16 last:pb-0">
@@ -64,7 +64,7 @@ export default function HowItWorks() {
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
             />
-            <LoopingPhone screen="dashboard" className="w-[250px] sm:w-[280px]" />
+            <DownloadPhone className="w-[240px] sm:w-[270px]" />
           </div>
         </div>
       </Container>

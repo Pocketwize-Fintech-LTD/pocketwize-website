@@ -31,7 +31,7 @@ export default function Problem() {
           </h2>
         </div>
 
-        <ul className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
+        <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2">
           {problems.map((problem, i) => (
             <Reveal
               as="li"

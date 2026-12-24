@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Container from "./Container";
 import Ion, { type IonName } from "./Ion";
-import { AppPhone, ModeSwitch, useModeLoop } from "./PhoneScreens";
+import { AppPhone, ModeSwitch, useAppMode } from "./PhoneScreens";
 
 type TabKey = "dashboard" | "coach" | "goals" | "budgets";
 
@@ -15,7 +15,7 @@ type Tab = {
   alt: string;
 };
 
-// Each tab shows a real screenshot of that app screen, looping light ↔ dark.
+// Each tab shows a real screenshot of that app screen; the switch under it picks light or dark.
 const tabs: Tab[] = [
   {
     key: "dashboard",
@@ -50,7 +50,7 @@ const tabs: Tab[] = [
 export default function Showcase() {
   const [active, setActive] = useState<TabKey>("dashboard");
   const [dir, setDir] = useState<"left" | "right">("right");
-  const { mode, pick } = useModeLoop();
+  const { mode, pick } = useAppMode();
   const activeIndex = tabs.findIndex((t) => t.key === active);
   const current = tabs[activeIndex] ?? tabs[0];
   const slideClass = dir === "left" ? "pw-slide-from-left" : "pw-slide-from-right";
@@ -64,13 +64,14 @@ export default function Showcase() {
   return (
     <section id="screens" className="relative overflow-hidden bg-brand">
       <Container size="wide" className="relative">
-        <div className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-8 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-8 lg:py-24">
           {/* Left: tabs → headline → paragraph */}
-          <div className="flex flex-col justify-center">
+          <div className="flex min-w-0 flex-col justify-center">
+            {/* Phones: 4 equal buttons (icon over label) so all fit; wider screens: a pill row. */}
             <div
               role="tablist"
               aria-label="App screens"
-              className="flex max-w-full gap-1 self-center overflow-x-auto rounded-full border border-white/10 bg-white/[0.06] p-1.5 lg:self-start"
+              className="grid w-full grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-white/[0.06] p-1.5 sm:flex sm:w-auto sm:self-center sm:rounded-full lg:self-start"
             >
               {tabs.map((t, i) => {
                 const selected = t.key === active;
@@ -83,7 +84,7 @@ export default function Showcase() {
                     aria-controls={`panel-${t.key}`}
                     id={`tab-${t.key}`}
                     onClick={() => select(t.key, i)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors ${
+                    className={`flex min-w-0 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11.5px] font-medium transition-colors sm:inline-flex sm:shrink-0 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-[13.5px] ${
                       selected
                         ? "bg-white text-brand shadow-soft"
                         : "text-white/65 hover:text-white"
@@ -103,24 +104,24 @@ export default function Showcase() {
               id={`panel-${current.key}`}
               role="tabpanel"
               aria-labelledby={`tab-${current.key}`}
-              className="pw-fade-up-slow mt-10 lg:min-h-[260px]"
+              className="pw-fade-up-slow mt-8 text-center sm:mt-10 lg:min-h-[260px] lg:text-left"
             >
-              <h2 className="pw-display text-[36px] font-medium leading-[1.08] text-white sm:text-[48px] lg:text-[54px]">
+              <h2 className="pw-display text-[30px] font-medium leading-[1.1] text-white sm:text-[44px] lg:text-[54px]">
                 {current.title}
               </h2>
-              <p className="mt-5 max-w-md text-[16px] leading-[1.7] text-white/75 sm:text-[17px]">
+              <p className="mx-auto mt-4 max-w-md text-[15.5px] leading-[1.7] text-white/75 sm:mt-5 sm:text-[17px] lg:mx-0">
                 {current.body}
               </p>
             </div>
           </div>
 
           {/* Right: phone, full and uncut */}
-          <div className="relative flex items-end justify-center lg:justify-end">
+          <div className="relative flex min-w-0 items-end justify-center lg:justify-end">
             <div
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 -z-0 h-[70%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-3xl"
             />
-            <div className="pw-float relative mx-auto w-[230px] sm:w-[260px] lg:mx-0 lg:w-[285px]">
+            <div className="pw-float relative mx-auto w-[220px] sm:w-[260px] lg:mx-0 lg:w-[285px]">
               <div
                 key={current.key}
                 className={`${slideClass} relative`}

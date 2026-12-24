@@ -1,11 +1,18 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "./Nav";
 
 export default function NavMenu({ items }: { items: NavItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  // A group is "here" when one of its links points at the current page.
+  const here = (item: NavItem) =>
+    "columns" in item
+      ? item.columns.some((c) => c.items.some((l) => l.href.split("#")[0] === pathname && pathname !== "/"))
+      : item.href === pathname;
 
   useEffect(() => {
     if (openIndex === null) return;
@@ -26,14 +33,17 @@ export default function NavMenu({ items }: { items: NavItem[] }) {
   }, [openIndex]);
 
   return (
-    <div ref={navRef} className="hidden items-center gap-1 md:flex">
+    <div ref={navRef} className="hidden items-center gap-1 whitespace-nowrap lg:flex">
       {items.map((item, i) => {
         if (!("columns" in item)) {
           return (
             <a
               key={item.label}
               href={item.href}
-              className="rounded-full px-3 py-2 text-[14px] font-medium text-mute transition-colors hover:text-primary"
+              aria-current={here(item) ? "page" : undefined}
+              className={`rounded-full px-3 py-2 text-[14px] font-medium transition-colors hover:text-primary ${
+                here(item) ? "bg-primary-soft text-primary" : "text-mute"
+              }`}
             >
               {item.label}
             </a>
@@ -54,7 +64,9 @@ export default function NavMenu({ items }: { items: NavItem[] }) {
               aria-haspopup="true"
               onClick={() => setOpenIndex(open ? null : i)}
               onFocus={() => setOpenIndex(i)}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-medium text-mute transition-colors hover:text-primary aria-expanded:text-primary"
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-medium transition-colors hover:text-primary aria-expanded:text-primary ${
+                here(item) ? "bg-primary-soft text-primary" : "text-mute"
+              }`}
             >
               {item.label}
               <svg

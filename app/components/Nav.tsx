@@ -13,6 +13,7 @@ export type NavItem =
   | { label: string; columns: NavColumn[] };
 
 export const navItems: NavItem[] = [
+  { label: "Home", href: "/" },
   {
     label: "Product",
     columns: [
@@ -109,7 +110,7 @@ export default function Nav() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <DownloadButton className="pw-sheen hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[14px] font-medium text-paper transition-colors hover:bg-primary-ink md:inline-flex" />
+            <DownloadButton className="pw-sheen hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[14px] font-medium text-paper transition-colors hover:bg-primary-ink whitespace-nowrap sm:inline-flex" />
             <MobileMenu items={navItems} />
           </div>
         </div>
