@@ -10,6 +10,7 @@ import Nav from "./components/Nav";
 import Problem from "./components/Problem";
 import Quiet from "./components/Quiet";
 import Showcase from "./components/Showcase";
+import Testimonials from "./components/Testimonials";
 import Trust from "./components/Trust";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
         <HowItWorks />
         <Features />
         <Trust />
+        <Testimonials />
         <FAQ />
         <FinalCTA />
       </main>

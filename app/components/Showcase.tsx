@@ -1,10 +1,9 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
 import Container from "./Container";
-import heroImgLight from "../../public/iphone-16-light-hd.webp";
-import heroImgDark from "../../public/iphone-16-dark-hd.webp";
+import Ion, { type IonName } from "./Ion";
+import { IPhone, PhoneScreen } from "./PhoneScreens";
 
 type TabKey = "dashboard" | "coach" | "goals" | "budgets";
 
@@ -13,21 +12,16 @@ type Tab = {
   tab: string;
   title: string;
   body: string;
-  imgLight: StaticImageData;
-  imgDark: StaticImageData;
   alt: string;
 };
 
-// Placeholder: every tab uses the hero phone image for now — swap in a
-// per-screen image later by changing imgLight / imgDark on each tab.
+// Each tab shows its own example screen (see PhoneScreens.tsx).
 const tabs: Tab[] = [
   {
     key: "dashboard",
     tab: "Dashboard",
     title: "Where did my money go?",
     body: "Pocketwize puts every account and transaction on one calm screen, already sorted. See your true balance and exactly where your money went — no spreadsheets, no manual entry.",
-    imgLight: heroImgLight,
-    imgDark: heroImgDark,
     alt: "Pocketwize dashboard screen",
   },
   {
@@ -35,8 +29,6 @@ const tabs: Tab[] = [
     tab: "AI Coach",
     title: "Ask about your money, in plain words.",
     body: "No charts to decode. Ask a question the way you'd ask a friend — “Can I afford this?” — and get a clear answer calibrated to your real finances.",
-    imgLight: heroImgLight,
-    imgDark: heroImgDark,
     alt: "Pocketwize AI coach screen",
   },
   {
@@ -44,8 +36,6 @@ const tabs: Tab[] = [
     tab: "Goals",
     title: "Stay on track toward every goal.",
     body: "From annual rent to a new laptop, set savings goals and watch real progress with clear timelines and milestones that actually fit your life.",
-    imgLight: heroImgLight,
-    imgDark: heroImgDark,
     alt: "Pocketwize savings goals screen",
   },
   {
@@ -53,8 +43,6 @@ const tabs: Tab[] = [
     tab: "Budgets",
     title: "Budgets that fit real life.",
     body: "Create monthly limits per category in seconds — flexible budgets that adapt to how you actually live instead of fighting you.",
-    imgLight: heroImgLight,
-    imgDark: heroImgDark,
     alt: "Pocketwize budgets screen",
   },
 ];
@@ -131,27 +119,16 @@ export default function Showcase() {
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 -z-0 h-[70%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-3xl"
             />
-            <div className="pw-float relative mx-auto w-[190px] sm:w-[230px] lg:mx-0 lg:w-[255px]">
-              <div key={current.key} className={`${slideClass} relative`}>
-                <div
-                  aria-hidden
-                  className="pw-only-dark pointer-events-none absolute inset-0 z-10 rounded-[34px] sm:rounded-[38px] lg:rounded-[42px]"
-                  style={{ boxShadow: "inset 0 0 0 7px #000" }}
-                />
-                <Image
-                  src={current.imgLight}
-                  alt={current.alt}
-                  unoptimized
-                  className="pw-only-light h-auto w-full select-none"
-                  style={{ filter: "drop-shadow(0 28px 48px rgba(0,0,0,0.35))" }}
-                />
-                <Image
-                  src={current.imgDark}
-                  alt={current.alt}
-                  unoptimized
-                  className="pw-only-dark h-auto w-full select-none"
-                  style={{ filter: "drop-shadow(0 28px 52px rgba(0,0,0,0.6))" }}
-                />
+            <div className="pw-float relative mx-auto w-[230px] sm:w-[260px] lg:mx-0 lg:w-[285px]">
+              <div
+                key={current.key}
+                className={`${slideClass} relative`}
+                role="img"
+                aria-label={current.alt}
+              >
+                <IPhone>
+                  <PhoneScreen screen={current.key} />
+                </IPhone>
               </div>
             </div>
           </div>
@@ -161,39 +138,13 @@ export default function Showcase() {
   );
 }
 
+const TAB_ICON: Record<TabKey, IonName> = {
+  dashboard: "home",
+  coach: "chatbubbles",
+  goals: "flag",
+  budgets: "wallet",
+};
+
 function TabIcon({ name }: { name: TabKey }) {
-  const stroke = {
-    stroke: "currentColor",
-    strokeWidth: 1.5,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none" as const,
-  };
-  return (
-    <svg width="15" height="15" viewBox="0 0 18 18" aria-hidden>
-      {name === "dashboard" && (
-        <>
-          <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.3" {...stroke} />
-          <rect x="10" y="2.5" width="5.5" height="5.5" rx="1.3" {...stroke} />
-          <rect x="2.5" y="10" width="5.5" height="5.5" rx="1.3" {...stroke} />
-          <rect x="10" y="10" width="5.5" height="5.5" rx="1.3" {...stroke} />
-        </>
-      )}
-      {name === "coach" && (
-        <path d="M3 4.5h12v8H8.5L5 15.5V12.5H3V4.5Z" {...stroke} />
-      )}
-      {name === "goals" && (
-        <>
-          <circle cx="9" cy="9" r="6.5" {...stroke} />
-          <circle cx="9" cy="9" r="2.6" {...stroke} />
-        </>
-      )}
-      {name === "budgets" && (
-        <>
-          <rect x="2.5" y="4.5" width="13" height="9.5" rx="2" {...stroke} />
-          <path d="M11.5 9.3h3" {...stroke} />
-        </>
-      )}
-    </svg>
-  );
+  return <Ion name={TAB_ICON[name]} size={15} />;
 }

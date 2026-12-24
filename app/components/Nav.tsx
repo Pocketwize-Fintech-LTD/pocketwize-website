@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Container from "./Container";
-import EarlyAccessTrigger from "./early-access/Trigger";
+import { DownloadButton } from "./StoreBadges";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import NavMenu from "./NavMenu";
@@ -109,24 +109,7 @@ export default function Nav() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <EarlyAccessTrigger className="pw-sheen hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[14px] font-medium text-paper transition-colors hover:bg-primary-ink md:inline-flex">
-              Join early access
-              <svg
-                aria-hidden
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-              >
-                <path
-                  d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </EarlyAccessTrigger>
+            <DownloadButton className="pw-sheen hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[14px] font-medium text-paper transition-colors hover:bg-primary-ink md:inline-flex" />
             <MobileMenu items={navItems} />
           </div>
         </div>

@@ -1,4 +1,5 @@
 import Container from "./Container";
+import Ion, { type IonName } from "./Ion";
 import Reveal from "./Reveal";
 
 type Point = {
@@ -79,31 +80,16 @@ export default function Clarity() {
 
 type IconName = "lens" | "pulse" | "compass";
 
+const ICON: Record<IconName, IonName> = {
+  compass: "compass",
+  lens: "search",
+  pulse: "pulse",
+};
+
 function ClarityIcon({ name }: { name: IconName }) {
-  const stroke = {
-    stroke: "currentColor",
-    strokeWidth: 1.4,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none" as const,
-  };
   return (
     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-cream text-primary">
-      <svg width="19" height="19" viewBox="0 0 18 18" aria-hidden>
-        {name === "lens" && (
-          <>
-            <circle cx="8" cy="8" r="5" {...stroke} />
-            <path d="m12 12 3.5 3.5" {...stroke} />
-          </>
-        )}
-        {name === "pulse" && <path d="M2 9h3l1.5-4 3 8 1.5-4H16" {...stroke} />}
-        {name === "compass" && (
-          <>
-            <circle cx="9" cy="9" r="6.5" {...stroke} />
-            <path d="m11.5 6.5-3.2 1.4-1.4 3.2 3.2-1.4 1.4-3.2Z" {...stroke} />
-          </>
-        )}
-      </svg>
+      <Ion name={ICON[name]} size={20} />
     </span>
   );
 }

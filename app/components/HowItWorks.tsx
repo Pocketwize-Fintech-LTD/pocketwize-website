@@ -1,113 +1,74 @@
 import Container from "./Container";
+import Ion, { type IonName } from "./Ion";
+import { IPhone, PhoneScreen } from "./PhoneScreens";
 import Reveal from "./Reveal";
+import StoreBadges from "./StoreBadges";
 
-type IconName = "link" | "activity" | "compass";
-
-const steps: {
-  number: string;
-  title: string;
-  body: string;
-  micro: string;
-  icon: IconName;
-}[] = [
+const steps: { title: string; body: string; icon: IonName }[] = [
   {
-    number: "01",
-    title: "Connect your accounts",
-    body: "Securely link your bank or track spending manually, whichever feels right. Setup takes about 60 seconds.",
-    micro: "Encrypted · Read-only",
+    title: "Download Pocketwize",
+    body: "Get the app from the App Store or Google Play and sign up with your email in a minute.",
+    icon: "download",
+  },
+  {
+    title: "Add your banks",
+    body: "Link a bank securely through Mono (read-only), import your Gmail bank alerts, or upload a statement. Pocketwize can never move your money.",
     icon: "link",
   },
   {
-    number: "02",
-    title: "Understand your financial patterns",
-    body: "Pocketwize analyzes your spending behavior, recurring expenses, and habits — surfacing patterns you couldn’t see from inside.",
-    micro: "Behavior · Habits",
-    icon: "activity",
-  },
-  {
-    number: "03",
-    title: "Get smart guidance",
-    body: "Receive proactive insights, budgeting help, timely alerts, and recommendations calibrated to your real life.",
-    micro: "Proactive · Personalized",
-    icon: "compass",
+    title: "Ask your AI Coach",
+    body: "See where your money goes, set budgets and goals, and ask questions in plain words, like “Can I afford this?”",
+    icon: "chatbubbles",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-paper py-16 sm:py-20">
-      <Container size="default">
+    <section id="how-it-works" className="relative bg-paper py-16 sm:py-24">
+      <span id="download" className="absolute -top-20" aria-hidden />
+      <Container size="wide">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-mute">
-            <span className="h-px w-6 bg-line" />
-            How it works
-            <span className="h-px w-6 bg-line" />
-          </div>
-          <h2 className="pw-display mt-4 text-[34px] font-medium leading-[1.1] text-ink sm:text-[44px]">
-            An AI financial assistant that{" "}
-            <span className="text-primary">actually understands you.</span>
+          <h2 className="pw-display text-[34px] font-medium leading-[1.1] text-ink sm:text-[48px]">
+            Get started in <span className="text-primary">3 easy steps</span>
           </h2>
+          <StoreBadges className="mt-8 justify-center" />
         </div>
 
-        <div className="relative mx-auto mt-16 max-w-5xl">
-          <ol className="grid gap-14 md:grid-cols-3 md:gap-10">
+        <div className="mx-auto mt-16 grid max-w-5xl items-center gap-14 lg:grid-cols-2">
+          <ol className="relative">
             {steps.map((step, i) => (
-              <Reveal
-                as="li"
-                key={step.number}
-                delay={i * 120}
-                className="relative flex flex-col"
-              >
-                <span className="pw-display block text-[64px] font-bold leading-none tracking-[-0.02em] text-primary/60 sm:text-[72px]">
-                  {step.number}
+              <Reveal as="li" key={step.title} delay={i * 120} className="relative flex gap-5 pb-10 last:pb-0">
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute top-14 bottom-1 left-[27px] border-l-2 border-dashed border-primary/35"
+                  />
+                )}
+                <span className="relative z-10 inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_24px_-10px_rgba(42,95,214,0.7)]">
+                  <Ion name={step.icon} size={24} />
                 </span>
-
-                <span className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-cream px-2.5 py-1 text-[11px] font-medium text-mute">
-                  <StepIcon name={step.icon} />
-                  {step.micro}
-                </span>
-
-                <h3 className="mt-4 text-[20px] font-medium leading-snug text-ink sm:min-h-[3.5rem]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 max-w-xs text-[15px] leading-[1.65] text-mute">
-                  {step.body}
-                </p>
+                <div className="pt-1">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-primary">
+                    Step {i + 1}
+                  </p>
+                  <h3 className="mt-1.5 text-[22px] font-semibold leading-snug text-ink">{step.title}</h3>
+                  <p className="mt-2 max-w-md text-[15.5px] leading-[1.65] text-mute">{step.body}</p>
+                </div>
               </Reveal>
             ))}
           </ol>
+
+          <div className="relative flex justify-center">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
+            />
+            <IPhone className="w-[250px] sm:w-[280px]">
+              <PhoneScreen screen="dashboard" />
+            </IPhone>
+          </div>
         </div>
       </Container>
     </section>
-  );
-}
-
-function StepIcon({ name }: { name: IconName }) {
-  const stroke = {
-    stroke: "currentColor",
-    strokeWidth: 1.5,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none" as const,
-  };
-  return (
-    <svg width="12" height="12" viewBox="0 0 18 18" className="text-primary" aria-hidden>
-      {name === "link" && (
-        <>
-          <path d="M7.5 10.5 10.5 7.5" {...stroke} />
-          <path d="M8 5.5 9.5 4a2.8 2.8 0 0 1 4 4l-1.5 1.5" {...stroke} />
-          <path d="M10 12.5 8.5 14a2.8 2.8 0 0 1-4-4L6 8.5" {...stroke} />
-        </>
-      )}
-      {name === "activity" && (
-        <path d="M2 9h3l1.5-4 3 8 1.5-4H16" {...stroke} />
-      )}
-      {name === "compass" && (
-        <>
-          <circle cx="9" cy="9" r="6.5" {...stroke} />
-          <path d="m11.5 6.5-3.2 1.4-1.4 3.2 3.2-1.4 1.4-3.2Z" {...stroke} />
-        </>
-      )}
-    </svg>
   );
 }

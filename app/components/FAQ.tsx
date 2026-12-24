@@ -15,7 +15,7 @@ const faqs: QA[] = [
   {
     question: "How does Pocketwize connect to my accounts?",
     answer:
-      "Through secure, read-only connections handled by Mono. Pocketwize can see your transactions to organize and explain them, but it can never move money or make payments. Prefer not to link a bank? You can track your spending manually instead.",
+      "Three ways: a secure, read-only bank link through Mono, your bank alert emails from Gmail, or an uploaded bank statement. Pocketwize can see your transactions to organize and explain them, but it can never move money or make payments.",
   },
   {
     question: "Does it work with Nigerian banks?",
@@ -25,7 +25,7 @@ const faqs: QA[] = [
   {
     question: "Is my financial data safe?",
     answer:
-      "Security is the foundation, not an afterthought. Pocketwize uses bank-level encryption, read-only connections, and a privacy-first architecture. We're a registered Nigerian company (RC 9460345) and registered with the NDPC. We never sell your data.",
+      "Security is the foundation, not an afterthought. Pocketwize uses encrypted connections, read-only bank access, and a privacy-first design. We're a registered Nigerian company (RC 9460345) and registered with the NDPC. We never sell your data.",
   },
   {
     question: "How is the AI coach different from a budgeting app?",
@@ -35,12 +35,12 @@ const faqs: QA[] = [
   {
     question: "How much does it cost?",
     answer:
-      "Joining the early access list is free. We'll share pricing details with early users before launch — and early members help shape what Pocketwize becomes.",
+      "Pocketwize is free to download and use. Paid plans add extra features, and you always see the price in the app before you pay.",
   },
   {
-    question: "When can I start using it?",
+    question: "How do I get started?",
     answer:
-      "We're inviting early access users gradually to help us build the right thing. Join the waitlist and you'll be among the first to get in.",
+      "Download Pocketwize from the App Store or Google Play, sign up with your email, then link a bank through Mono, import your Gmail bank alerts, or upload a statement.",
   },
 ];
 

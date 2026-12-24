@@ -3,7 +3,6 @@ import { Inter, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import EarlyAccessProvider from "./components/early-access/Provider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -66,7 +65,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
-        <EarlyAccessProvider>{children}</EarlyAccessProvider>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>

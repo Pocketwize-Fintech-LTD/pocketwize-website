@@ -30,7 +30,7 @@ const columns = [
       { label: "Features", href: "/#features" },
       { label: "Trust", href: "/#trust" },
       { label: "FAQ", href: "/#faq" },
-      { label: "Early access", href: "/#cta" },
+      { label: "Download the app", href: "/#download" },
     ],
   },
   {

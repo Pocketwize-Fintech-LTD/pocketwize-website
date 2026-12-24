@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import EarlyAccessTrigger from "./early-access/Trigger";
 import type { NavItem } from "./Nav";
 
 export default function MobileMenu({ items }: { items: NavItem[] }) {
@@ -89,28 +89,13 @@ export default function MobileMenu({ items }: { items: NavItem[] }) {
                   </a>
                 ),
               )}
-
-              <EarlyAccessTrigger
-                ariaLabel="Join early access"
+              <Link
+                href="/#download"
+                onClick={close}
                 className="pw-sheen mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-primary-ink"
               >
-                Join early access
-                <svg
-                  aria-hidden
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                >
-                  <path
-                    d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </EarlyAccessTrigger>
+                Download the app
+              </Link>
             </nav>
           </div>
         </>
