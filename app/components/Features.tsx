@@ -1,4 +1,5 @@
 import Container from "./Container";
+import Ion, { type IonName } from "./Ion";
 import Reveal from "./Reveal";
 import Typewriter from "./Typewriter";
 
@@ -59,7 +60,7 @@ export default function Features() {
           </h2>
         </div>
 
-        <ul className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <Reveal
               as="li"
@@ -91,49 +92,19 @@ export default function Features() {
 
 type IconName = "lens" | "chat" | "pulse" | "compass" | "target" | "bell";
 
+const ICON: Record<IconName, IonName> = {
+  bell: "notifications",
+  chat: "chatbubbles",
+  compass: "compass",
+  lens: "search",
+  pulse: "pulse",
+  target: "goal",
+};
+
 function FeatureIcon({ name }: { name: IconName }) {
-  const wrap =
-    "inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-cream text-primary";
-  const stroke = {
-    stroke: "currentColor",
-    strokeWidth: 1.4,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none" as const,
-  };
   return (
-    <span className={wrap}>
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-        {name === "lens" && (
-          <>
-            <circle cx="8" cy="8" r="5" {...stroke} />
-            <path d="m12 12 3.5 3.5" {...stroke} />
-          </>
-        )}
-        {name === "chat" && (
-          <path d="M3 4.5h12v8.5H8.5L5 16v-3H3v-8.5Z" {...stroke} />
-        )}
-        {name === "pulse" && <path d="M2 9h3l1.5-4 3 8 1.5-4H16" {...stroke} />}
-        {name === "compass" && (
-          <>
-            <circle cx="9" cy="9" r="6.5" {...stroke} />
-            <path d="m11.5 6.5-3.2 1.4-1.4 3.2 3.2-1.4 1.4-3.2Z" {...stroke} />
-          </>
-        )}
-        {name === "target" && (
-          <>
-            <circle cx="9" cy="9" r="6" {...stroke} />
-            <circle cx="9" cy="9" r="2.5" {...stroke} />
-            <path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2" {...stroke} />
-          </>
-        )}
-        {name === "bell" && (
-          <path
-            d="M5 12V8.5a4 4 0 0 1 8 0V12l1.5 1.5h-11L5 12Zm2.5 2.5a1.5 1.5 0 0 0 3 0"
-            {...stroke}
-          />
-        )}
-      </svg>
+    <span className="inline-flex text-primary">
+      <Ion name={ICON[name]} size={30} />
     </span>
   );
 }

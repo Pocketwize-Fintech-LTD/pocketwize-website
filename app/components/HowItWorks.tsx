@@ -1,68 +1,72 @@
 import Container from "./Container";
-import Reveal from "./Reveal";
+import Ion, { type IonName } from "./Ion";
+import DownloadQR from "./DownloadQR";
+import StoreBadges from "./StoreBadges";
 
-const steps = [
+const steps: { title: string; body: string; icon: IonName }[] = [
   {
-    number: "01",
-    title: "Connect your accounts",
-    body: "Securely link your bank or track spending manually whichever feels right. Setup takes about 60 seconds.",
-    micro: "Encrypted · Read-only",
+    title: "Download Pocketwize",
+    body: "Get the app from the App Store or Google Play and sign up with your email.",
+    icon: "download",
   },
   {
-    number: "02",
-    title: "Understand your financial patterns",
-    body: "Pocketwize analyzes your spending behavior, recurring expenses, and financial habits surfacing patterns you couldn’t see from inside.",
-    micro: "Behavior · Habits",
+    title: "Link your bank or upload your statements",
+    body: "Pocketwize can see your money, but can never move it.",
+    icon: "link",
   },
   {
-    number: "03",
-    title: "Get smart guidance",
-    body: "Receive proactive insights, budgeting help, timely alerts, and personalized recommendations calibrated to your real life.",
-    micro: "Proactive · Personalized",
+    title: "Ask your AI Coach",
+    body: "After linking your banks, ask your coach and see advanced analytics.",
+    icon: "chatbubbles",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-paper py-16 sm:py-20">
-      <Container size="default">
+    <section id="how-it-works" className="relative bg-paper py-20 sm:py-28">
+      <span id="download" className="absolute -top-20" aria-hidden />
+      <Container size="wide">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-mute">
-            <span className="h-px w-6 bg-line" />
-            How it works
-            <span className="h-px w-6 bg-line" />
-          </div>
-          <h2 className="pw-display mt-4 text-[34px] font-medium leading-[1.1] text-ink sm:text-[44px]">
-            An AI financial assistant that{" "}
-            <span className="text-primary">actually understands you.</span>
+          <h2 className="pw-display text-[34px] font-medium leading-[1.1] text-ink sm:text-[48px]">
+            Get started in <span className="text-primary">3 easy steps</span>
           </h2>
+          <StoreBadges className="mt-8 justify-center" />
         </div>
 
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
-          {steps.map((step, i) => (
-            <Reveal
-              as="li"
-              key={step.number}
-              delay={i * 120}
-              className="relative flex flex-col bg-paper p-7 sm:p-8"
-            >
-              <div className="flex items-center justify-between">
-                <span className="pw-num text-[13px] font-medium tracking-wide text-soft">
-                  {step.number}
+        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 items-start gap-14 sm:mt-20 sm:gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+          <ol className="relative lg:pt-10">
+            {steps.map((step, i) => (
+              <li key={step.title} className="relative flex gap-6 pb-16 last:pb-0">
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute top-[68px] bottom-3 left-[29px] border-l-2 border-dashed border-primary/35"
+                  />
+                )}
+                <span className="relative z-10 inline-flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                  <Ion name={step.icon} size={26} />
                 </span>
-                <span className="rounded-full bg-cream px-2.5 py-1 text-[11px] font-medium text-mute">
-                  {step.micro}
-                </span>
-              </div>
-              <h3 className="mt-7 text-[20px] font-medium leading-snug text-ink">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-[1.65] text-mute">
-                {step.body}
-              </p>
-            </Reveal>
-          ))}
-        </ol>
+                <div className="pt-1.5">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-primary">
+                    Step {i + 1}
+                  </p>
+                  <h3 className="mt-2 text-[22px] font-semibold leading-snug text-ink sm:text-[24px]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 max-w-md text-[16px] leading-[1.65] text-mute">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="relative flex justify-center">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
+            />
+            <DownloadQR className="relative" />
+          </div>
+        </div>
       </Container>
     </section>
   );

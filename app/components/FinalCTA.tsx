@@ -1,6 +1,6 @@
 import Container from "./Container";
 import Reveal from "./Reveal";
-import EarlyAccessTrigger from "./early-access/Trigger";
+import StoreBadges from "./StoreBadges";
 
 export default function FinalCTA() {
   return (
@@ -18,30 +18,12 @@ export default function FinalCTA() {
               <span className="text-primary">surprised.</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-[1.65] text-mute">
-              Join the early access list. Be among the first users shaping the
-              future of intelligent personal finance in Africa.
+              Download Pocketwize and see where your money goes, set a budget
+              that fits your life, and ask your AI Coach anything.
             </p>
 
             <div className="mt-9 flex flex-col items-center gap-3">
-              <EarlyAccessTrigger className="pw-sheen group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-[15px] font-medium text-paper transition-all hover:-translate-y-px hover:bg-primary-ink">
-                Join Early Access
-                <svg
-                  aria-hidden
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="transition-transform group-hover:translate-x-0.5"
-                >
-                  <path
-                    d="M3.5 8h9M8.5 4 13 8l-4.5 4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </EarlyAccessTrigger>
+              <StoreBadges className="justify-center" />
             </div>
           </div>
         </Reveal>
