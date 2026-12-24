@@ -105,7 +105,7 @@ export default function Hero() {
 function TrustStrip() {
   const items = [
     "Read-only access",
-    "Bank-grade encryption",
+    "Encrypted connections",
     "Never sells your data",
   ];
   return (

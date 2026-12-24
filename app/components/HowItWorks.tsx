@@ -13,8 +13,8 @@ const steps: {
   {
     number: "01",
     title: "Connect your accounts",
-    body: "Securely link your bank or track spending manually — whichever feels right. Setup takes about 60 seconds.",
-    micro: "Bank-grade · Read-only",
+    body: "Securely link your bank or track spending manually, whichever feels right. Setup takes about 60 seconds.",
+    micro: "Encrypted · Read-only",
     icon: "link",
   },
   {
