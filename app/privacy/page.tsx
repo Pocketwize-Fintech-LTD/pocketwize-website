@@ -289,7 +289,9 @@ const sections: LegalSection[] = [
             as you wrote them, so please do not type details you would not want shared. To sort a payment to a business we do not recognise, we send only the
             business name (for example &ldquo;Ade Ventures Ltd&rdquo;), never a person&rsquo;s
             name, an amount, a date or who you are. Under our agreements they do not keep your data or use it to train their
-            models
+            models. The first time you use the AI Coach, the app asks your permission before
+            anything is sent to an AI partner. If you say no, nothing is sent, and the rest of
+            the app works as normal
           </li>
           <li>
             <strong>Cloud hosting, security and reliability providers</strong> — to run and
@@ -455,6 +457,37 @@ const sections: LegalSection[] = [
         </a>
         .
       </p>
+    ),
+  },
+  {
+    id: "permissions",
+    title: "Permissions on your phone",
+    body: (
+      <>
+        <p>
+          The app asks for a permission only when you use the feature that needs it, and you
+          can turn any of them off in your phone&rsquo;s settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Camera and photos</strong> — to take or choose a profile picture, or a photo
+            of a statement or receipt for the AI Coach. Only the photo you pick is used
+          </li>
+          <li>
+            <strong>Microphone and speech recognition</strong> — only when you tap to speak a
+            question to the Coach. Your phone turns it into text; we never receive the audio
+          </li>
+          <li>
+            <strong>Notifications</strong> — for budget alerts, weekly reports and replies from
+            support
+          </li>
+          <li>
+            <strong>Face ID or fingerprint</strong> — to unlock the app. This stays on your
+            phone; we never receive your face or fingerprint data
+          </li>
+        </ul>
+        <p>We do not use your location, contacts or SMS messages.</p>
+      </>
     ),
   },
   {
