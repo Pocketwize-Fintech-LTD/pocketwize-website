@@ -40,13 +40,8 @@ const sections: LegalSection[] = [
               "You",
             ],
             [
-              "Identity verification",
-              "Your BVN, and the details registered on it that NIBSS returns once you confirm a code sent to your phone or email (see “Your BVN” below)",
-              "You, and NIBSS through our licensed verification partner",
-            ],
-            [
               "Bank data",
-              "Account names and numbers, balances, transactions and descriptions, the BVN's last 4 digits on each account",
+              "Account names and numbers, balances, transactions and descriptions, and the last 4 digits of the BVN your bank holds for each account (never the full BVN)",
               "Your bank, through our licensed open-banking partner, only for accounts you link; or a bank statement or bank alert emails you choose to add (see below)",
             ],
             [
@@ -80,6 +75,11 @@ const sections: LegalSection[] = [
               "Device type, app version, IP address, sign-in sessions, push notification token",
               "Your device",
             ],
+            [
+              "Payment records",
+              "If you buy a paid plan: the plan, the store that billed it, the amount, currency and dates, and the store's transaction reference. Never your card details",
+              "Apple or Google, through our subscription management provider",
+            ],
           ]}
         />
         <p>
@@ -106,8 +106,8 @@ const sections: LegalSection[] = [
               "Consent, which you can withdraw by unlinking",
             ],
             [
-              "Verify your identity and allow only accounts held under your own BVN, so no one can link another person's account",
-              "Legitimate interest in preventing fraud, and legal obligation",
+              "Check that every bank you link is held by the same person, so no one can link another person's account",
+              "Legitimate interest in preventing fraud",
             ],
             ["Answer your questions in the AI Coach", "Contract"],
             ["Read a document you upload and show you an analysis of it", "Contract"],
@@ -129,7 +129,10 @@ const sections: LegalSection[] = [
               "Stop one person from opening several Pocketwize accounts, using a one-way fingerprint of the holders of banks you link and of the phone you link them from",
               "Legitimate interest in preventing abuse of free plans and fraud",
             ],
-            ["Send tips or product news", "Consent, which you can turn off at any time"],
+            [
+              "Run your paid plan, and keep payment records for tax and accounting",
+              "Contract, and legal obligation",
+            ],
           ]}
         />
         <p>
@@ -140,31 +143,14 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "bvn",
-    title: "Your BVN",
-    body: (
-      <p>
-        To verify your BVN we use a licensed verification partner connected to NIBSS. You
-        enter your BVN, NIBSS sends a code to a phone number or
-        email registered on it, and when you enter the code NIBSS returns the details held
-        for that BVN, which can include your name, date of birth, phone numbers, email,
-        address, NIN and photo. We use them only to confirm the BVN is yours. We keep only
-        your first and last name as on the BVN, its last 4 digits, a one-way fingerprint
-        that stops the same BVN being used on two Pocketwize accounts, and the date. Every
-        other detail is discarded straight away and never stored or logged. We never store
-        your full BVN.
-      </p>
-    ),
-  },
-  {
     id: "automated-decisions",
     title: "Automated decisions",
     body: (
       <p>
         Categories, the financial health score and Coach answers are produced
         automatically. They are guidance, not financial advice, and you can change any
-        category or label. Identity checks are automated too: if a check refuses an
-        account you believe is yours, contact us and a person will review it.
+        category or label. The check that a bank you link is yours is automated too: if
+        it refuses an account you believe is yours, contact us and a person will review it.
       </p>
     ),
   },
@@ -289,8 +275,8 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Open-banking and identity verification partners</strong> (licensed in
-            Nigeria) — to link the bank accounts you choose and to verify your BVN
+            <strong>Open-banking partner</strong> (licensed in Nigeria) — to link the bank
+            accounts you choose
           </li>
           <li>
             <strong>AI technology partners</strong> — to answer your AI Coach questions and to
@@ -303,7 +289,9 @@ const sections: LegalSection[] = [
             as you wrote them, so please do not type details you would not want shared. To sort a payment to a business we do not recognise, we send only the
             business name (for example &ldquo;Ade Ventures Ltd&rdquo;), never a person&rsquo;s
             name, an amount, a date or who you are. Under our agreements they do not keep your data or use it to train their
-            models
+            models. The first time you use the AI Coach, the app asks your permission before
+            anything is sent to an AI partner. If you say no, nothing is sent, and the rest of
+            the app works as normal
           </li>
           <li>
             <strong>Cloud hosting, security and reliability providers</strong> — to run and
@@ -370,6 +358,10 @@ const sections: LegalSection[] = [
             ["Expired sign-in sessions", "30 days"],
             ["Security and audit log", "24 months"],
             [
+              "Payment records",
+              "6 years after the payment, as Nigerian tax law requires, including after you delete your account",
+            ],
+            [
               "Backups",
               "Deleted data can stay in encrypted backups for up to 30 days, then it is overwritten",
             ],
@@ -398,6 +390,13 @@ const sections: LegalSection[] = [
           account number; the codes can only recognise the same person again, to prevent
           fraud and repeat sign-ups or to answer a lawful request about a given email. It
           is erased after 24 months.
+        </p>
+        <p>
+          Payment records for a paid plan are kept for 6 years after each payment, even
+          after you delete your account, because Nigerian tax law requires us to keep
+          them. They hold only the plan, store, amount, dates and the store&rsquo;s
+          transaction reference, are used only for tax, accounting, refunds and disputes,
+          and are then erased.
         </p>
         <p>We keep some records longer only where Nigerian law requires it.</p>
       </>
@@ -458,6 +457,37 @@ const sections: LegalSection[] = [
         </a>
         .
       </p>
+    ),
+  },
+  {
+    id: "permissions",
+    title: "Permissions on your phone",
+    body: (
+      <>
+        <p>
+          The app asks for a permission only when you use the feature that needs it, and you
+          can turn any of them off in your phone&rsquo;s settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Camera and photos</strong> — to take or choose a profile picture, or a photo
+            of a statement or receipt for the AI Coach. Only the photo you pick is used
+          </li>
+          <li>
+            <strong>Microphone and speech recognition</strong> — only when you tap to speak a
+            question to the Coach. Your phone turns it into text; we never receive the audio
+          </li>
+          <li>
+            <strong>Notifications</strong> — for budget alerts, weekly reports and replies from
+            support
+          </li>
+          <li>
+            <strong>Face ID or fingerprint</strong> — to unlock the app. This stays on your
+            phone; we never receive your face or fingerprint data
+          </li>
+        </ul>
+        <p>We do not use your location, contacts or SMS messages.</p>
+      </>
     ),
   },
   {
