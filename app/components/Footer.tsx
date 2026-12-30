@@ -46,6 +46,7 @@ const columns = [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Security", href: "/security" },
+      { label: "Delete your account", href: "/delete-account" },
       { label: "Responsible disclosure", href: "/security#disclosure" },
     ],
   },

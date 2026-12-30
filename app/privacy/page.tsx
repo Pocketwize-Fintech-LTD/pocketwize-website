@@ -275,11 +275,12 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Open-banking partner</strong> (licensed in Nigeria) — to link the bank
-            accounts you choose
+            <strong>Mono</strong> (our open-banking partner, licensed in Nigeria) — to link
+            the bank accounts you choose and read their balances and transactions, read-only
           </li>
           <li>
-            <strong>AI technology partners</strong> — to answer your AI Coach questions and to
+            <strong>OpenRouter, which passes requests to Anthropic (Claude AI models)</strong>{" "}
+            — our AI technology partners, to answer your AI Coach questions and to
             read photos you upload. They receive only what each request needs (totals,
             categories, known merchant names, your goals), never your full transaction
             descriptions or profile details; account numbers, phone numbers and emails are
@@ -294,23 +295,39 @@ const sections: LegalSection[] = [
             the app works as normal
           </li>
           <li>
-            <strong>Cloud hosting, security and reliability providers</strong> — to run and
-            protect our servers and to find and fix faults
+            <strong>DigitalOcean</strong> — hosts our servers and main database (London,
+            United Kingdom)
           </li>
           <li>
-            <strong>Communication providers</strong> — to send you emails and notifications
+            <strong>Sentry</strong> — receives crash and error reports (device type, app
+            version and what went wrong) so we can find and fix faults
           </li>
           <li>
-            <strong>Storage providers</strong> — to keep your profile photo
+            <strong>Google Play Integrity</strong> (Android only) — checks that the app on your
+            phone is the genuine Pocketwize app
           </li>
           <li>
-            <strong>App stores and a subscription management provider</strong> — if you
-            buy a paid plan, to take payment and confirm your subscription. Payment is made
+            <strong>Brevo</strong> — sends our emails, such as sign-in codes and password
+            resets
+          </li>
+          <li>
+            <strong>Expo, Apple Push Notification service and Google Firebase Cloud
+            Messaging</strong> — deliver push notifications to your phone, using its push
+            notification token
+          </li>
+          <li>
+            <strong>Cloudinary</strong> — stores your profile photo, if you add one
+          </li>
+          <li>
+            <strong>Apple App Store, Google Play and RevenueCat</strong> (our subscription
+            management provider) — if you buy a paid plan, to take payment and confirm your subscription. Payment is made
             through Apple or Google; we never see your card details
           </li>
         </ul>
         <p>
-          You can ask us for the names of these providers at any time (see &ldquo;Contact&rdquo;).
+          If you connect Gmail, Google also processes data as described in &ldquo;Bank alert
+          emails in Gmail&rdquo;. You can ask us for more detail about any of these providers
+          at any time (see &ldquo;Contact&rdquo;).
         </p>
         <p>
           We also disclose data when Nigerian law, a court or a regulator requires it, or
@@ -367,7 +384,7 @@ const sections: LegalSection[] = [
             ],
             [
               "Your account after you delete it",
-              "30 days, to deal with mistakes or disputes, then erased",
+              "Erased straight away (copies in backups are overwritten within 30 days)",
             ],
             [
               "A record that a deleted account existed (no readable personal data)",
@@ -427,13 +444,14 @@ const sections: LegalSection[] = [
           Account, and confirm it is you.
         </p>
         <p>
-          <strong>Without the app:</strong> email {mail} from your account email with the
-          subject &ldquo;Delete my account&rdquo;. We may ask you to confirm it is you.
+          <strong>Without the app:</strong> follow the steps on our{" "}
+          <a href="/delete-account">Delete your account</a> page, or email {mail} from your
+          account email with the subject &ldquo;Delete my account&rdquo;. We may ask you to
+          confirm it is you, and we delete it within 30 days.
         </p>
         <p>
-          Your account is held for 30 days in case of a mistake or dispute, then erased,
-          along with your linked bank data, transactions, budgets, goals, Coach
-          conversations and notifications. Linked banks are disconnected. What we keep
+          Deleting from the app erases your account straight away, along with your linked
+          bank data, transactions, budgets, goals, Coach conversations and notifications. Linked banks are disconnected. What we keep
           afterwards is described in &ldquo;How long we keep it&rdquo;. Deleting your
           account does not cancel a subscription bought through the App Store or Google
           Play; cancel it in your phone&rsquo;s subscription settings first.
