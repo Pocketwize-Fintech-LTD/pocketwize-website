@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/privacy", "/terms", "/security"].map((path) => ({
+  const pages = ["/privacy", "/terms", "/security", "/delete-account"].map((path) => ({
     url: `https://getpocketwize.com${path}`,
     lastModified: new Date(),
     changeFrequency: "yearly" as const,
