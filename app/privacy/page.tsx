@@ -317,8 +317,19 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>App stores and a subscription management provider</strong> — if you
-            buy a paid plan, to take payment and confirm your subscription. Payment is made
-            through Apple or Google; we never see your card details
+            buy a paid plan in the app, to take payment and confirm your subscription. Payment
+            is made through Apple or Google; we never see your card details
+          </li>
+          <li>
+            <strong>Paystack (payment processor)</strong> — if you pay for a plan on our
+            website, Paystack takes the payment (card, bank transfer or USSD). We send Paystack
+            your email address, the plan and the amount, and receive back whether the payment
+            succeeded and its reference. We never see or store your card or bank login details
+          </li>
+          <li>
+            <strong>Contact form</strong> — if you write to us through the form on our website,
+            your name, email address and message are emailed to our team so we can reply. We use
+            them only to answer you and do not add you to any mailing list
           </li>
         </ul>
         <p>

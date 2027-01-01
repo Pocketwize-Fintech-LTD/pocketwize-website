@@ -124,6 +124,7 @@ const sections: LegalSection[] = [
     id: "fees",
     title: "Plans and fees",
     body: (
+      <>
       <p>
         Pocketwize has a free plan. Paid features, if offered, show their price before you
         pay, are charged through the payment provider shown, and renew until you cancel.
@@ -137,6 +138,17 @@ const sections: LegalSection[] = [
         next renewal. Deleting your Pocketwize account does not cancel a store subscription;
         cancel it in your store account settings.
       </p>
+      <p>
+        If you pay on our website (getpocketwize.com/pro), Paystack takes the payment by card,
+        bank transfer or USSD. Each payment buys one month or one year of the plan shown and
+        does not renew by itself; we email you before it ends so you can pay again if you
+        want to. Paying before the end adds to the time you have left, and switching plan turns
+        the days you have left into days of the new plan by price. If a payment is taken but
+        your plan is not unlocked, or you are charged twice, contact us and we will unlock it or
+        refund the extra payment. Other website payments are not refunded except where
+        Nigerian consumer law (including the FCCPA 2018) requires.
+      </p>
+      </>
     ),
   },
   {

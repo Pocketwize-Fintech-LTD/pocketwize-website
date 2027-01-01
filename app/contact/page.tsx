@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <SitePage
+      cta={false}
       eyebrow="Contact us"
       title={
         <>

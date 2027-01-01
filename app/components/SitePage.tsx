@@ -9,11 +9,14 @@ export default function SitePage({
   title,
   intro,
   children,
+  cta = true,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   intro: string;
   children: React.ReactNode;
+  /** The Contact us card at the bottom (off on the contact and payment pages). */
+  cta?: boolean;
 }) {
   return (
     <div className="flex flex-1 flex-col bg-paper text-ink">
@@ -29,7 +32,7 @@ export default function SitePage({
           </Container>
         </header>
         {children}
-        <FinalCTA />
+        {cta && <FinalCTA />}
       </main>
       <Footer />
     </div>
