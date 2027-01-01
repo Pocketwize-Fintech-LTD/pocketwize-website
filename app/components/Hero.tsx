@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Container from "./Container";
-import EarlyAccessTrigger from "./early-access/Trigger";
+import StoreBadges from "./StoreBadges";
 import heroImgLight from "../../public/iphone-16-light-hd.webp";
 import heroImgDark from "../../public/iphone-16-dark-hd.webp";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-svh items-center overflow-hidden bg-primary-soft/60 pt-20 sm:pt-16">
+    <section className="relative flex min-h-svh items-center overflow-hidden bg-primary-soft/60">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 -right-24 h-[520px] w-[520px] rounded-full bg-primary/15 blur-3xl pw-blob"
@@ -19,7 +19,7 @@ export default function Hero() {
 
       <Container
         size="wide"
-        className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-20"
+        className="relative pt-24 pb-10 sm:pt-24 sm:pb-12 lg:pt-20 lg:pb-12"
       >
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
 
@@ -37,25 +37,7 @@ export default function Hero() {
             </p>
 
             <div className="pw-fade-up-delay-3 mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
-              <EarlyAccessTrigger className="pw-sheen group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-[15px] font-medium text-paper transition-all hover:-translate-y-px hover:bg-primary-ink">
-                Join Early Access
-                <svg
-                  aria-hidden
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="transition-transform group-hover:translate-x-0.5"
-                >
-                  <path
-                    d="M3.5 8h9M8.5 4 13 8l-4.5 4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </EarlyAccessTrigger>
+              <StoreBadges className="justify-center lg:justify-start" />
             </div>
 
             <TrustStrip />
@@ -68,7 +50,7 @@ export default function Hero() {
                 className="pw-phone-glow pointer-events-none absolute inset-0 -z-10 translate-y-4 rounded-[3rem] bg-primary/18 blur-3xl"
               />
 
-              <div className="pw-float relative w-[200px] sm:w-[230px] lg:w-[260px] xl:w-[290px]">
+              <div className="pw-float relative w-[162px] sm:w-[188px] lg:w-[210px] xl:w-[234px]">
                 <div
                   aria-hidden
                   className="pw-only-dark pointer-events-none absolute inset-0 z-10 rounded-[27px] sm:rounded-[31px] lg:rounded-[35px] xl:rounded-[39px]"
@@ -106,7 +88,7 @@ function TrustStrip() {
   const items = [
     "Read-only access",
     "Encrypted connections",
-    "Never sells your data",
+    "Registered with the NDPC",
   ];
   return (
     <div className="pw-fade-up-delay-3 mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[13px] text-soft lg:justify-start">

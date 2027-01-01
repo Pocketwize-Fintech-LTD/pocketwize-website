@@ -16,7 +16,7 @@ export default function SecuredBy() {
   );
 }
 
-function MonoLogo() {
+export function MonoLogo() {
   return (
     <svg
       width="110"

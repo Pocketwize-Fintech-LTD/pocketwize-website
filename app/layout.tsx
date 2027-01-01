@@ -3,7 +3,6 @@ import { Inter, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import EarlyAccessProvider from "./components/early-access/Provider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -58,15 +57,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#FBFAF7" />
+        <meta name="theme-color" content="#fdfbf6" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#0d0f14':'#FBFAF7');}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#100f0c':'#fdfbf6');}catch(e){}})();`,
           }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
-        <EarlyAccessProvider>{children}</EarlyAccessProvider>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>

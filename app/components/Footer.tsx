@@ -26,10 +26,12 @@ const columns = [
   {
     title: "Product",
     links: [
-      { label: "Overview", href: "/#how-it-works" },
-      { label: "Features", href: "/#features" },
-      { label: "Trust", href: "/#trust" },
-      { label: "Early access", href: "/#cta" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Features", href: "/product" },
+      { label: "Why Pocketwize", href: "/why-pocketwize" },
+      { label: "Trust", href: "/trust" },
+      { label: "FAQ", href: "/trust#faq" },
+      { label: "Download the app", href: "/#download" },
     ],
   },
   {
