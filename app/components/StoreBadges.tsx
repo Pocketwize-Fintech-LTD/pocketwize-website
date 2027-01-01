@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { STORES } from "../stores";
 import Ion from "./Ion";
 
@@ -71,7 +70,10 @@ export default function StoreBadges({ className = "" }: { className?: string }) 
   );
 }
 
-/** The one call to action across the site: jumps to the download section. */
+/**
+ * The one call to action across the site. /download opens the App Store on an iPhone or iPad
+ * and Google Play on Android; on a computer it goes to the download section (QR code).
+ */
 export function DownloadButton({
   className = "",
   children = "Download the app",
@@ -80,9 +82,9 @@ export function DownloadButton({
   children?: React.ReactNode;
 }) {
   return (
-    <Link href="/#download" className={className}>
+    <a href="/download" className={className}>
       {children}
       <Ion name="download" size={16} />
-    </Link>
+    </a>
   );
 }
