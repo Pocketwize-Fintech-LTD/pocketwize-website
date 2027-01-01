@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...["/product", "/why-pocketwize", "/trust"].map((path) => ({
+    ...["/product", "/why-pocketwize", "/trust", "/contact"].map((path) => ({
       url: `https://getpocketwize.com${path}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
